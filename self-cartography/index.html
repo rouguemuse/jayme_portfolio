@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Context & Muse Workspace | The Cartographer's Desk</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=IM+Fell+English:ital@0;1&family=Special+Elite&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="pdf-watermark">THE SATCHEL ATLAS</div>
+
+    <div class="container">
+        <header class="art-header">
+            <div class="logo-container">
+                <h1>CONTEXT & MUSE</h1>
+                <div class="logo-sub">THE LIVING MAP WORKSPACE</div>
+            </div>
+
+            <!-- Return to Portfolio Link -->
+            <div style="margin-left: 20px; display: flex; align-items: center;">
+                <a href="../index.html" class="paper-btn" style="font-size: 0.85rem; text-decoration: none; padding: 0.4rem 0.8rem;">← Return to Portfolio</a>
+            </div>
+
+            <!-- Hide navbar to enforce Cartographer's Desk navigation -->
+            <nav class="collage-nav" style="display: none;" id="main-nav">
+                <!-- Navigation is handled directly by clicking objects on the desk -->
+            </nav>
+        </header>
+
+        <main id="main-content">
+            <!-- Dynamic SPA templates injected here -->
+            <div style="text-align: center; padding: 40px; font-family: var(--font-typewriter);">Opening Satchel...</div>
+        </main>
+
+        <footer class="zine-footer">
+            <p>Made for the lost traveler. © 2026 The Cartographer's Satchel.</p>
+            <p style="opacity: 0.6; font-size: 0.75rem; margin-top: 5px;">Companion atlas for personal sovereignty.</p>
+        </footer>
+    </div>
+
+    <!-- Dynamic Templates -->
+
+    <!-- LANDING / AUTH VIEW -->
+    <template id="view-landing">
+        <div class="landing-view">
+            <div class="ws-container" style="text-align: center;">
+                <span class="stamp stamp--observed">Atlas Access</span>
+                <h2 style="font-family: var(--font-heading); font-size: 2.2rem; color: var(--color-primary); margin-bottom: 1rem;">Prepare Your Satchel</h2>
+                <p style="color: var(--color-ink-soft); max-width: 600px; margin: 0 auto 2rem;">Verify your current coordinates before tracing your boundaries. You must be at least 13 years old to log paths in the satchel.</p>
+                
+                <div style="margin-bottom: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+                    <button class="paper-btn" id="start-scan-btn">Begin The First Expedition</button>
+                    <button class="paper-btn" id="guest-login-btn" style="background-color: var(--color-secondary); border-color: var(--color-secondary); color: var(--color-parchment);">Enter Guest Demo Mode</button>
+                </div>
+                <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 10px; font-family: var(--font-typewriter); text-align: center;">Choice-based fork-in-the-road questions // Map Report Stamping</p>
+            </div>
+
+            <section class="auth-section">
+                <div class="auth-container">
+                    <!-- Login Form -->
+                    <form id="login-form" class="auth-form" style="max-width: 500px; margin: 0 auto;">
+                        <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.5rem;">Unbuckle Satchel</h3>
+                        <div class="form-group">
+                            <label>Traveler Username</label>
+                            <input type="text" name="username" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Decryption Password</label>
+                            <input type="password" name="password" class="form-input" required>
+                            <small style="font-size: 0.75rem; opacity: 0.6; display: block; margin-top: 0.3rem;">Password derived keys decrypt private entries inside your browser. Lost passwords cannot be recovered.</small>
+                        </div>
+                        <div id="login-error" class="error-msg" style="color: var(--color-primary); font-family: var(--font-typewriter); margin-bottom: 1rem; font-size: 0.85rem;"></div>
+                        <button type="submit" class="paper-btn" style="width:100%">Open Satchel</button>
+                        <p style="font-size: 0.85rem; text-align: center; margin-top: 15px;">New traveler? <span id="go-to-signup" class="text-link" style="color: var(--color-primary); cursor: pointer; text-decoration: underline;">Initiate Registry</span></p>
+                    </form>
+
+                    <!-- Signup Form -->
+                    <form id="signup-form" class="auth-form" style="display: none; max-width: 500px; margin: 0 auto;">
+                        <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.5rem;">Register Coordinates</h3>
+                        <div class="form-group">
+                            <label>Create Username</label>
+                            <input type="text" name="username" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <input type="date" name="dob" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Secure Password</label>
+                            <input type="password" name="password" class="form-input" required>
+                        </div>
+                        <div id="signup-error" class="error-msg" style="color: var(--color-primary); font-family: var(--font-typewriter); margin-bottom: 1rem; font-size: 0.85rem;"></div>
+                        <button type="submit" class="paper-btn" style="width:100%">Register & Decrypt</button>
+                        <p style="font-size: 0.85rem; text-align: center; margin-top: 15px;">Already registered? <span id="go-to-login" class="text-link" style="color: var(--color-primary); cursor: pointer; text-decoration: underline;">Login</span></p>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </template>
+
+    <!-- EXPLORER'S DESK (MAIN WORKSPACE MENU) -->
+    <template id="view-desk">
+        <div class="desk-view">
+            <div class="desk-welcome">
+                <span class="stamp stamp--observed">Registry Coordinates</span>
+                <h2 style="font-family: var(--font-heading); font-size: 2.2rem; color: var(--color-secondary); margin-bottom: 0.5rem;">Welcome back, Cartographer.</h2>
+                <p style="color: var(--color-ink-soft); font-style: italic;">The terrain has changed since your last visit. Select an object on your desk to continue your work.</p>
+            </div>
+            
+            <div class="explorer-desk">
+                <!-- Notebook (Journal) -->
+                <div class="desk-item" id="item-notebook" data-view="journal" title="Open Field Notebook">
+                    <div class="desk-icon">📓</div>
+                    <span class="desk-label">Field Journal</span>
+                </div>
+                
+                <!-- Folded Map (Living Map) -->
+                <div class="desk-item" id="item-map" data-view="map" title="Unfold The Map">
+                    <div class="desk-icon">🗺️</div>
+                    <span class="desk-label">Living Map</span>
+                </div>
+                
+                <!-- Star Chart (Constellations) -->
+                <div class="desk-item" id="item-stars" data-view="constellations" title="Inspect Star Chart">
+                    <div class="desk-icon">✨</div>
+                    <span class="desk-label">Star Chart</span>
+                </div>
+                
+                <!-- Letters Stack (Shared Campfires) -->
+                <div class="desk-item" id="item-letters" data-view="shared-journals" title="Read Stack of Letters">
+                    <div class="desk-icon">✉️</div>
+                    <span class="desk-label">Campfires Ledger</span>
+                </div>
+                
+                <!-- Polaroids Stack (Preservation Archive) -->
+                <div class="desk-item" id="item-polaroids" data-view="archive" title="Open Polaroid Box">
+                    <div class="desk-icon">📷</div>
+                    <span class="desk-label">Preservation Archive</span>
+                </div>
+                
+                <!-- Pressed Flower (Marginalia) -->
+                <div class="desk-item" id="item-flower" data-view="marginalia" title="Inspect Pressed Flower">
+                    <div class="desk-icon">🌸</div>
+                    <span class="desk-label">Marginal Notes</span>
+                </div>
+                
+                <!-- Compass (Registry Coordinate Settings) -->
+                <div class="desk-item" id="item-compass" data-view="settings" title="Consult Brass Compass">
+                    <div class="desk-icon">🧭</div>
+                    <span class="desk-label">Brass Compass</span>
+                </div>
+                
+                <!-- Candle (Flicker / Theme Toggle) -->
+                <div class="desk-item" id="item-candle" title="Light / Extinguish Candle">
+                    <div class="desk-icon animate-flicker">🕯️</div>
+                    <span class="desk-label">Toggle Candlelight</span>
+                </div>
+            </div>
+
+            <!-- Rotating quotes at desk bottom -->
+            <div class="desk-quote-rotator" id="desk-quote">
+                "Every map begins with noticing where you're standing."
+            </div>
+        </div>
+    </template>
+
+    <!-- FIELD JOURNAL FEED -->
+    <template id="view-journal">
+        <section class="journal-view">
+            <div class="ws-container">
+                <div class="toolbar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <button class="paper-btn return-to-desk">← Return to Desk</button>
+                    <div style="display:flex; gap:10px;">
+                        <button class="paper-btn action-btn" id="new-entry-btn">+ Record Weather Change</button>
+                    </div>
+                </div>
+                <div class="filter-toggles" style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; justify-content: center;">
+                    <span class="nav-sticker active" style="font-size: 0.8rem; padding: 0.3rem 0.8rem;" id="filter-all">All Paths</span>
+                    <span class="nav-sticker" style="font-size: 0.8rem; padding: 0.3rem 0.8rem;" id="filter-private">Locked Satchel</span>
+                    <span class="nav-sticker" style="font-size: 0.8rem; padding: 0.3rem 0.8rem;" id="filter-public">Trail Markers</span>
+                </div>
+                <div class="entries-feed" id="journal-feed">
+                    <!-- Entries load here -->
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- WRITER EDITOR -->
+    <template id="view-editor">
+        <section class="editor-view">
+            <div class="ws-container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <button class="paper-btn cancel-btn">← Close Notebook</button>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.6rem; color: var(--color-primary);">Stitch to the Map</h3>
+                </div>
+                <div class="editor-controls" style="margin-bottom: 1.5rem;">
+                    <input type="text" class="entry-title form-input" style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 1rem; border: none; border-bottom: 1px solid var(--color-border); background: transparent;" placeholder="Name the landscape feature or landmark..." />
+                    <div style="margin: 10px 0; display: flex; gap: 1rem; font-size: 0.9rem; justify-content: center;">
+                        <label><input type="radio" name="visibility" value="private" checked> Lock in Satchel</label>
+                        <label><input type="radio" name="visibility" value="public"> Stitch as Trail Marker</label>
+                        <label><input type="radio" name="visibility" value="burn"> Letter to the Fire</label>
+                    </div>
+                    <!-- Safety Alert Banner -->
+                    <div id="safety-banner" class="safety-warning" style="display: none; padding: 10px; background: rgba(143,62,62,0.08); border-left: 3px solid var(--color-primary); font-size: 0.85rem; color: var(--color-primary); margin-top: 10px;">
+                        ⚠️ <strong>SAFETY ALERT:</strong> Extreme threats detected.
+                    </div>
+                </div>
+
+                <!-- Context & Muse Metadata Grid -->
+                <div class="editor-meta-grid" style="margin-bottom: 1.5rem;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label style="font-size: 0.85rem;">Territories (People)</label>
+                        <input type="text" id="entry-people" class="form-input" style="padding: 0.4rem 0.8rem; font-size: 0.95rem;" placeholder="e.g. Father, Guide" />
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label style="font-size: 0.85rem;">Landmarks (Places)</label>
+                        <input type="text" id="entry-places" class="form-input" style="padding: 0.4rem 0.8rem; font-size: 0.95rem;" placeholder="e.g. Meadow, Old House" />
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label style="font-size: 0.85rem;">Themes (Fault Lines)</label>
+                        <input type="text" id="entry-themes" class="form-input" style="padding: 0.4rem 0.8rem; font-size: 0.95rem;" placeholder="e.g. Burnout, Borders" />
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label style="font-size: 0.85rem;">Life Era (Territory Age)</label>
+                        <input type="text" id="entry-era" class="form-input" style="padding: 0.4rem 0.8rem; font-size: 0.95rem;" placeholder="e.g. Three winters ago" />
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label style="font-size: 0.85rem;">Weather Condition</label>
+                        <input type="text" id="entry-weather" class="form-input" style="padding: 0.4rem 0.8rem; font-size: 0.95rem;" placeholder="e.g. Storm, Frost" />
+                    </div>
+                </div>
+
+                <div class="prompt-helper" style="font-family: var(--font-handwritten); font-size: 1.4rem; color: var(--color-rose-dark); margin-bottom: 10px; border-bottom: 1px dashed var(--color-border); padding-bottom: 5px;">
+                    Consider: <span id="journal-question-prompt">What changed the landscape?</span>
+                </div>
+
+                <textarea class="raw-input" style="min-height: 220px; border-style: dashed; padding: 1.5rem;" placeholder="Pour your ink onto the paper..."></textarea>
+                
+                <div class="editor-actions" style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: center;">
+                    <button class="paper-btn save-btn">Commit to Ledger</button>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- CONSTELLATIONS -->
+    <template id="view-constellations">
+        <section class="constellations-section">
+            <div class="ws-container">
+                <!-- Constellation List Grid -->
+                <div id="constellations-list-view">
+                    <div class="constellations-intro" style="text-align: center;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                            <button class="paper-btn return-to-desk">← Return to Desk</button>
+                            <span class="stamp stamp--observed">Star Charts</span>
+                        </div>
+                        <h2 style="font-family: var(--font-heading); font-size: 2rem; color: var(--color-primary); margin-bottom: 0.5rem;">The Constellation Sky</h2>
+                        <p style="color: var(--color-ink-soft); max-width: 650px; margin: 0 auto 1.5rem;">Map your core values, themes, and safe harbors as glowing stars sequentially connected across the night coordinates.</p>
+                        <button id="create-constellation-btn" class="paper-btn">+ Chart New Constellation</button>
+                    </div>
+                    <div id="constellations-grid" class="regions-list" style="margin-top: 2rem;">
+                        <!-- Constellation cards load here -->
+                    </div>
+                </div>
+
+                <!-- Constellation Star Chart Overlay -->
+                <div id="constellation-star-chart" style="display: none;">
+                    <div class="toolbar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <button class="paper-btn" id="back-to-constellations-btn">← Back to Charts</button>
+                        <h3 id="chart-title" style="font-family: var(--font-heading); font-size: 1.8rem; color: var(--color-primary);">Constellation Cluster</h3>
+                        <button class="paper-btn" id="attach-moment-btn">+ Attach Star Moment</button>
+                    </div>
+                    
+                    <!-- Star Chart Sky Wrapper -->
+                    <div class="constellation-wrapper" id="sky-wrapper">
+                        <svg class="star-canvas-overlay" id="star-svg-lines" style="width:100%; height:100%; position:absolute; top:0; left:0; pointer-events:none;"></svg>
+                        <div id="sky-stars" style="width:100%; height:100%; position:relative;"></div>
+                        
+                        <!-- Detail Popup -->
+                        <div class="star-detail-popup" id="star-popup">
+                            <h4 id="star-title" style="font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 0.5rem;">Star Moment</h4>
+                            <p id="star-body" style="font-size: 0.95rem; line-height: 1.5; max-height: 80px; overflow-y: auto;"></p>
+                            <small id="star-meta" style="display:block; margin-top: 10px; font-family: var(--font-typewriter); font-size: 0.75rem; color: var(--color-rose);"></small>
+                        </div>
+                    </div>
+                    
+                    <!-- Attach Modal overlay -->
+                    <div id="attach-moment-modal" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background: var(--color-paper); border: 2px solid var(--color-ink); padding:2rem; z-index:1000; box-shadow:0 10px 30px rgba(0,0,0,0.3); max-width:400px; width:100%;">
+                        <h4 style="font-family:var(--font-heading); margin-bottom:1rem;">Attach Moment to Constellation</h4>
+                        <div class="form-group">
+                            <label>Select Entry</label>
+                            <select id="attach-entry-select" class="form-input" style="background:white;"></select>
+                        </div>
+                        <div style="display:flex; gap:1rem; margin-top:1.5rem;">
+                            <button class="paper-btn" id="save-attachment-btn">Attach</button>
+                            <button class="paper-btn" id="close-attachment-btn">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- LIVING MAP (TABBED PATH AND PERSONAL MAP) -->
+    <template id="view-map">
+        <section class="path-view">
+            <div class="ws-container">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.5rem;">
+                    <button class="paper-btn return-to-desk">← Return to Desk</button>
+                    <div class="map-tabs no-print" style="margin-bottom:0;">
+                        <button class="map-tab-btn active" id="tab-atlas">Sovereign Atlas</button>
+                        <button class="map-tab-btn" id="tab-personal">Living Landscape</button>
+                    </div>
+                </div>
+
+                <!-- sovereign atlas content -->
+                <div id="atlas-content">
+                    <div class="ws-container" style="text-align: center; border:none; box-shadow:none; padding:1rem 0;">
+                        <h2 style="font-family: var(--font-heading); font-size: 2rem; color: var(--color-primary); margin-bottom: 0.5rem;">The Sovereign Atlas</h2>
+                        <p style="color: var(--color-ink-soft);">Trace your boundaries across the 11 Chapters of the workbook path.</p>
+                    </div>
+
+                    <!-- Path SVG Map -->
+                    <div class="journey-container no-print">
+                        <svg class="map-svg-path" viewBox="0 0 900 600" preserveAspectRatio="none">
+                            <path d="M 100 80 Q 250 50 450 120 T 800 180 Q 800 350 450 380 T 100 450 Q 200 550 450 540" />
+                        </svg>
+
+                        <!-- 11 Regional Nodes -->
+                        <a class="map-node" style="top: 80px; left: 100px;" href="#/region/the-weather-key" data-region="the-weather-key">
+                            <div class="node-icon">00</div>
+                            <div class="node-label"><h3>Weather Key</h3><p>Weather Vane</p></div>
+                        </a>
+
+                        <a class="map-node" style="top: 75px; left: 280px;" href="#/region/the-maps-they-gave-you" data-region="the-maps-they-gave-you">
+                            <div class="node-icon">01</div>
+                            <div class="node-label"><h3>Inherited Maps</h3><p>Handwriting</p></div>
+                        </a>
+
+                        <a class="map-node" style="top: 130px; left: 470px;" href="#/region/borders-gates-and-bridges" data-region="borders-gates-and-bridges">
+                            <div class="node-icon">02</div>
+                            <div class="node-label"><h3>Borders</h3><p>Gate Key</p></div>
+                        </a>
+
+                        <a class="map-node" style="top: 175px; left: 660px;" href="#/region/the-house-of-bent-mirrors" data-region="the-house-of-bent-mirrors">
+                            <div class="node-icon">03</div>
+                            <div class="node-label"><h3>Bent Mirrors</h3><p>Hand Mirror</p></div>
+                        </a>
+
+                        <a class="map-node" style="top: 250px; left: 800px;" href="#/region/the-compass-that-points-home" data-region="the-compass-that-points-home">
+                            <div class="node-icon">04</div>
+                            <div class="node-label"><h3>The Compass</h3><p>Compass Rose</p></div>
+                        </a>
+
+                        <a class="map-node" style="top: 360px; left: 600px;" href="#/region/the-roads-we-share" data-region="the-roads-we-share">
+                            <div class="node-icon">05</div>
+                            <div class="node-label"><h3>Shared Roads</h3><p>Paths</p></div>
+                        </a>
+
+                        <a class="map-node" style="top: 390px; left: 400px;" href="#/region/the-country-of-missing-things" data-region="the-country-of-missing-things">
+                            <div class="node-icon">06</div>
+                            <div class="node-label"><h3>Missing Things</h3><p>Broken Bridge</p></div>
+                        </a>
+
+                        <a class="map-node" style="top: 410px; left: 200px;" href="#/region/the-roads-the-body-remembers" data-region="the-roads-the-body-remembers">
+                            <div class="node-icon">07</div>
+                            <div class="node-label"><h3>Body Alarms</h3><p>Iron Bell</p></div>
+                        </a>
+
+                        <a class="map-node" style="top: 460px; left: 110px;" href="#/region/crossing-the-loud-country" data-region="crossing-the-loud-country">
+                            <div class="node-icon">08</div>
+                            <div class="node-label"><h3>Loud Country</h3><p>Conflict</p></div>
+                        </a>
+
+                        <a class="map-node" style="top: 540px; left: 300px;" href="#/region/the-lantern-oil-ledger" data-region="the-lantern-oil-ledger">
+                            <div class="node-icon">09</div>
+                            <div class="node-label"><h3>Lantern Oil</h3><p>Lantern Vial</p></div>
+                        </a>
+
+                        <a class="map-node" style="top: 530px; left: 500px;" href="#/region/the-road-marked-through" data-region="the-road-marked-through">
+                            <div class="node-icon">10</div>
+                            <div class="node-label"><h3>The New Road</h3><p>Footprints</p></div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- personal life map content (The Living Landscape) -->
+                <div id="personal-content" style="display: none;">
+                    <div class="ws-container" style="text-align: center; border:none; box-shadow:none; padding:1rem 0;">
+                        <h2 style="font-family: var(--font-heading); font-size: 2rem; color: var(--color-secondary); margin-bottom: 0.5rem;">The Living Landscape</h2>
+                        <p style="color: var(--color-ink-soft);">A hand-drawn vector geography linking your entries to mountains (obstacles), rivers (relationships), dead forests (burnout), and campfires (safe harbors). Click elements to view associated records.</p>
+                    </div>
+
+                    <div class="personal-map-container" id="personal-map-canvas">
+                        <svg class="map-svg-path" id="personal-map-svg" style="width:100%; height:100%; position:absolute; top:0; left:0; pointer-events:none;"></svg>
+                        <div id="personal-map-nodes" style="width:100%; height:100%; position:relative;"></div>
+                    </div>
+
+                    <div id="personal-map-filter-indicator" style="text-align: center; font-style: italic; color: var(--color-primary); margin-bottom: 1.5rem; font-family: var(--font-heading); display: none;">
+                        Showing entries connected to: <strong id="filter-node-name">None</strong> (<span id="clear-map-filter" class="text-link" style="text-decoration: underline; cursor: pointer;">Clear Filter</span>)
+                    </div>
+
+                    <div class="entries-feed" id="personal-map-feed">
+                        <!-- Filtered entries load here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- DYNAMIC WORKSHEET ENGINE -->
+    <template id="view-worksheet">
+        <section class="worksheet-view">
+            <div class="ws-container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;" class="no-print">
+                    <button class="paper-btn back-to-path">← Back to Atlas</button>
+                    <button class="paper-btn" onclick="window.print()">Print Chapter</button>
+                </div>
+                <div id="ws-content">
+                    <!-- Dynamic rendering engine injects regions.js data fields here -->
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- EXPEDITION SCAN (THE FIRST EXPEDITION) -->
+    <template id="view-scan">
+        <section class="scan-view">
+            <div class="ws-container">
+                <div id="scan-intro" style="text-align: center;">
+                    <span class="stamp stamp--warning">Atlas Expedition</span>
+                    <h2 style="font-family: var(--font-heading); font-size: 2.2rem; color: var(--color-primary); margin-bottom: 1rem;">The First Expedition</h2>
+                    <p style="color: var(--color-ink-soft); max-width: 650px; margin: 0 auto 2rem;">Step onto the trail. Navigate 10 forks in the road to map points of resistance and stamp your initial coordinates. No rating scales, just choices.</p>
+                    <button class="paper-btn" id="begin-scan-proc">Step Onto the Trail</button>
+                </div>
+
+                <div id="scan-proc" style="display:none;">
+                    <div id="scan-question-container" style="text-align:center;">
+                        <div class="scan-meta" style="font-family: var(--font-typewriter); font-size: 0.85rem; color: var(--color-primary);">Fork <span id="q-num">1</span> // 10</div>
+                        <h3 id="q-text" style="min-height: 120px; margin: 2rem 0; font-family: var(--font-heading); font-size: 1.8rem; line-height: 1.3;">Fork text loading...</h3>
+                        
+                        <div id="expedition-choices-box" style="display: flex; flex-direction: column; gap: 1rem; max-width: 480px; margin: 0 auto;">
+                            <!-- Option buttons are injected dynamically here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div id="scan-results" style="display:none;">
+                    <h2 style="font-family: var(--font-heading); font-size: 2.2rem; color: var(--color-primary); text-align: center; margin-bottom: 2rem;">Your Initial Coordinates</h2>
+                    <div class="report-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;">
+                        <div class="report-chart" style="display: flex; justify-content: center;">
+                            <canvas id="radarChart" width="350" height="350" style="max-width: 100%;"></canvas>
+                        </div>
+                        <div class="report-data">
+                            <div class="ics-box" style="background: var(--color-paper); padding: 1.5rem; border: 1px solid var(--color-border); margin-bottom: 1.5rem;">
+                                <small style="display:block; margin-bottom: 0.5rem; letter-spacing: 1.5px; font-family: var(--font-typewriter); font-size: 0.75rem;">CURRENT COORDINATES stamp</small>
+                                <div id="ics-score" style="font-size: 1.6rem; color: var(--color-secondary); font-family: var(--font-heading); font-style: italic;">
+                                    Winter Map
+                                </div>
+                            </div>
+                            <div id="report-summary" style="margin-top: 1.5rem; line-height: 1.8; color: var(--color-ink-soft);">
+                                <!-- Map coordinate summary -->
+                            </div>
+                            <div class="report-recommendation" style="margin-top: 1.5rem; padding: 1.5rem; border-left: 4px solid var(--color-primary); background: rgba(143,62,62,0.02);">
+                                <h4 style="color: var(--color-primary); font-family: var(--font-heading); font-size: 1.25rem;">Primary Resistance Zone: <span id="rec-pillar">--</span></h4>
+                                <p id="rec-text" style="font-size: 0.95rem; margin-top: 0.5rem; color: var(--color-ink-soft);"></p>
+                                <button class="paper-btn" id="claim-path-btn" style="margin-top: 1.5rem; width: 100%;">Claim Coordinates & Enter Desk</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- SHARED JOURNALS (COLLABORATIVE CAMPFIRES) -->
+    <template id="view-shared-journals">
+        <section class="shared-journals-view">
+            <div class="ws-container">
+                <!-- Campfires List -->
+                <div id="shared-list-view">
+                    <div style="text-align: center;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <button class="paper-btn return-to-desk">← Return to Desk</button>
+                            <span class="stamp stamp--observed">Shared Campfires</span>
+                        </div>
+                        <h2 style="font-family: var(--font-heading); font-size: 2rem; color: var(--color-secondary); margin-bottom: 0.5rem;">Campfire Ledgers</h2>
+                        <p style="color: var(--color-ink-soft); max-width: 600px; margin: 0 auto 1.5rem;">Gather around private campfires with chosen travelers. Share journal entries, preserve collective memories, and review joint history threads.</p>
+                        <div style="margin-top: 20px; display: flex; justify-content: center; gap: 1rem;">
+                            <button id="create-shared-btn" class="paper-btn">+ Build Campfire</button>
+                            <button id="join-shared-btn" class="paper-btn">Join with Code</button>
+                        </div>
+                    </div>
+                    <div id="shared-grid" class="regions-list" style="margin-top: 2.5rem;">
+                        <!-- Shared campfires list cards here -->
+                    </div>
+                </div>
+
+                <!-- Campfire details feed -->
+                <div id="shared-feed-view" style="display: none;">
+                    <div class="toolbar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <button class="paper-btn" id="back-to-shared-list">← Back to Campfires</button>
+                        <h3 id="shared-campfire-title" style="font-family: var(--font-heading); font-size: 1.8rem; color: var(--color-secondary);">Shared Campfire</h3>
+                        <button class="paper-btn" id="write-shared-entry-btn">+ Write to Campfire</button>
+                    </div>
+                    <div class="entries-feed" id="shared-entries-feed">
+                        <!-- Shared entries loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- WRITING STUDIO -->
+    <template id="view-writing-studio">
+        <section class="studio-view">
+            <div class="ws-container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <button class="paper-btn return-to-desk">← Return to Desk</button>
+                    <h2 style="font-family: var(--font-heading); font-size: 2rem; color: var(--color-primary); margin: 0;">Writing Observatory</h2>
+                </div>
+                
+                <div class="studio-layout">
+                    <!-- Left Sidebar: Reference items -->
+                    <div class="studio-sidebar">
+                        <h4 style="font-family: var(--font-heading); color: var(--color-secondary); border-bottom: 1px dashed var(--color-border); padding-bottom: 5px;">Reference Satchel</h4>
+                        <p style="font-size: 0.8rem; color: var(--color-ink-soft); font-style: italic; margin-bottom: 10px;">Select a journal entry or constellation star node to load it for drafting reference.</p>
+                        <div id="studio-ref-list" style="display: flex; flex-direction: column; gap: 0.8rem; flex-grow: 1; overflow-y: auto;">
+                            <!-- References load here -->
+                        </div>
+                    </div>
+
+                    <!-- Right Sidebar: Outline & Manuscript Writer -->
+                    <div class="studio-main">
+                        <!-- Outline panel -->
+                        <div class="outline-container">
+                            <h4 style="font-family: var(--font-heading); color: var(--color-secondary); margin-bottom: 0.8rem;">Manuscript Outline</h4>
+                            <div id="outline-rows">
+                                <!-- Outlines display here -->
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                                <input type="text" id="new-chapter-title" class="form-input" style="padding: 0.4rem 0.8rem; font-size: 0.95rem;" placeholder="e.g. Chapter 1: The Inherited Maps..." />
+                                <button class="paper-btn" id="add-chapter-btn" style="padding: 0.4rem 1rem; font-size: 0.9rem;">+ Add Chapter</button>
+                            </div>
+                        </div>
+
+                        <!-- Editor container -->
+                        <div class="ws-container" style="margin-bottom: 0; display: flex; flex-direction: column; flex-grow: 1; padding: 2rem; border-color: var(--color-border);">
+                            <input type="text" id="manuscript-title" class="form-input" style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 1rem; border: none; border-bottom: 1px solid var(--color-border); background: transparent;" placeholder="Name your manuscript draft..." />
+                            <textarea id="manuscript-body" class="raw-input" style="flex-grow: 1; min-height: 250px; font-size: 1.15rem; line-height: 1.8;" placeholder="Synthesize your outlines and reference moments into your story here..."></textarea>
+                            <div style="margin-top: 1.5rem; display:flex; justify-content:space-between; align-items:center;">
+                                <button class="paper-btn" id="save-manuscript-btn">Save Manuscript Draft</button>
+                                <button class="paper-btn" id="go-to-publish-btn" style="font-size:0.9rem; padding:0.4rem 1rem;" onclick="navigate('publish')">Publish Zine</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reference Details modal -->
+            <div id="ref-detail-modal" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--color-paper); border: 2px solid var(--color-ink); padding: 2rem; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.3); max-width: 500px; width: 100%;">
+                <h4 id="ref-detail-title" style="font-family: var(--font-heading); margin-bottom: 1rem; color: var(--color-primary);">Reference Detail</h4>
+                <div id="ref-detail-body" style="font-size: 1.05rem; line-height: 1.6; max-height: 250px; overflow-y: auto; margin-bottom: 1.5rem; color: var(--color-ink-soft);"></div>
+                <button class="paper-btn" id="close-ref-modal-btn">Close Reference</button>
+            </div>
+        </section>
+    </template>
+
+    <!-- PUBLISH PORTAL -->
+    <template id="view-publish">
+        <section class="publish-view">
+            <div class="ws-container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <button class="paper-btn return-to-desk">← Return to Desk</button>
+                    <span class="stamp stamp--observed">Digital Publisher</span>
+                </div>
+                <h2 style="font-family: var(--font-heading); font-size: 2rem; color: var(--color-secondary); margin-bottom: 0.5rem; text-align:center;">Publish Your Map</h2>
+                <p style="color: var(--color-ink-soft); margin-bottom: 1.5rem; text-align:center;">Convert your public trail markers, stories, and completed constellations into a clean digital journal site.</p>
+                
+                <div style="margin: 20px 0; padding: 1.5rem; border: 1px dashed var(--color-border); background: rgba(0,0,0,0.01);">
+                     <h4 style="font-family: var(--font-heading); color: var(--color-primary); margin-bottom: 0.8rem;">Select Entries to Publish Online</h4>
+                     <div id="publish-items-list" style="display: flex; flex-direction: column; gap: 0.5rem; max-height: 180px; overflow-y: auto;">
+                          <!-- checkboxes loaded dynamically -->
+                     </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="paper-btn" id="generate-zine-btn">Publish to Narrative Site</button>
+                </div>
+            </div>
+
+            <!-- Online Preview -->
+            <div id="zine-preview-box" style="display: none; margin-top: 3rem; border: 2px solid var(--color-secondary); padding: 3rem; background: var(--color-paper);">
+                <h4 style="font-family: var(--font-typewriter); font-size: 0.8rem; color: var(--color-rose-dark); text-transform: uppercase; margin-bottom: 1rem; border-bottom: 1px solid var(--color-border); padding-bottom: 5px;">Web Portal Preview: contextmuse.com/publish/<span id="preview-user">username</span></h4>
+                <div style="text-align: center; margin-bottom: 3rem;">
+                     <h2 id="zine-preview-title" style="font-family: var(--font-heading); font-size: 2.5rem; color: var(--color-primary); font-style: italic;">The Mapping of My Coordinates</h2>
+                     <p style="font-family: var(--font-handwritten); font-size: 1.4rem; color: var(--color-ink-soft); margin-top: 5px;">Collected public markers, star charts, and memoirs.</p>
+                </div>
+                <div id="zine-preview-feed" style="display: flex; flex-direction: column; gap: 2rem;">
+                     <!-- Preview entries load here -->
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- ARCHIVE (ARTIFACTS VAULT & LOGS) -->
+    <template id="view-archive">
+        <section class="archive-view">
+            <div class="ws-container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <button class="paper-btn return-to-desk">← Return to Desk</button>
+                    <h2 style="font-family: var(--font-heading); font-size: 2rem; color: var(--color-secondary); margin:0;">Preservation Archive</h2>
+                </div>
+                
+                <div class="archive-layout" style="margin-top:2rem;">
+                    <!-- Grid of Polaroids -->
+                    <div>
+                        <div class="toolbar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                             <h4 style="font-family: var(--font-heading); color: var(--color-primary); margin: 0;">Preserved Artifacts & Letters</h4>
+                             <button class="paper-btn" id="add-artifact-btn" style="padding: 0.4rem 1rem; font-size: 0.85rem;">+ Vault Artifact</button>
+                        </div>
+                        <div class="artifacts-grid" id="archive-artifacts-grid">
+                             <!-- Polaroid cards load here -->
+                        </div>
+                        
+                        <!-- Calibrations History list -->
+                        <h4 style="font-family: var(--font-heading); color: var(--color-primary); margin-top: 3rem; margin-bottom: 1rem; border-bottom: 1px dashed var(--color-border); padding-bottom: 5px;">Atlas Calibration Snapshots</h4>
+                        <div id="archive-calibrations-list" class="log-list">
+                             <!-- Map Room snapshots load here -->
+                        </div>
+                    </div>
+
+                    <!-- Preview Side Panel -->
+                    <div class="archive-detail-sidebar">
+                         <div class="artifact-detail-panel" id="artifact-preview-panel">
+                              <div style="text-align: center; font-family: var(--font-handwritten); font-size: 1.4rem; color: var(--color-rose-dark); padding: 40px 0;">
+                                   Select an archived artifact or calibration log to inspect its preservation notes.
+                              </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Artifact Modal overlay -->
+            <div id="add-artifact-modal" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--color-paper); border: 2px solid var(--color-ink); padding: 2rem; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.3); max-width: 420px; width: 100%;">
+                 <h4 style="font-family: var(--font-heading); margin-bottom: 1rem;">Preserve New Artifact</h4>
+                 <div class="form-group">
+                     <label>Artifact Name</label>
+                     <input type="text" id="art-name" class="form-input" required placeholder="e.g. Broken Key, Father's Letter, Audio Tape..." />
+                 </div>
+                 <div class="form-group">
+                     <label>Artifact Type</label>
+                     <select id="art-type" class="form-input" style="background: white;">
+                         <option value="photo">Photograph</option>
+                         <option value="letter">Letter/Document</option>
+                         <option value="voice">Voice Note/Audio</option>
+                         <option value="object">Skeuomorphic Object</option>
+                     </select>
+                 </div>
+                 <div class="form-group">
+                     <label>Mock Image/File Path (Optional)</label>
+                     <input type="text" id="art-file-path" class="form-input" placeholder="e.g. key.svg, letter.jpg..." />
+                 </div>
+                 <div class="form-group">
+                     <label>Preservation Notes</label>
+                     <textarea id="art-notes" class="raw-input" style="min-height: 80px;" placeholder="Describe this artifact and its connection to your coordinates..."></textarea>
+                 </div>
+                 <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                     <button class="paper-btn" id="save-artifact-btn">Store in Archive</button>
+                     <button class="paper-btn" id="close-artifact-modal-btn">Cancel</button>
+                 </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- MARGINALIA (GUIDE'S OBSERVATIONS) -->
+    <template id="view-marginalia">
+        <section class="marginalia-view">
+            <div class="ws-container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <button class="paper-btn return-to-desk">← Return to Desk</button>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.8rem; color: var(--color-primary); margin:0;">Guide's Marginal Notes</h3>
+                </div>
+                <p style="color: var(--color-ink-soft); font-style: italic; margin-bottom: 2rem; text-align:center;">Handwritten marginal annotations left by the experienced mapmaker as they read the boundaries of your journal entries.</p>
+                
+                <div class="marginalia-notebook" id="marginalia-notes-container">
+                    <!-- Observations write themselves here -->
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- SETTINGS / COORDINATES -->
+    <template id="view-settings">
+        <section class="journal-view">
+            <div class="ws-container">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                    <button class="paper-btn return-to-desk">← Return to Desk</button>
+                    <h2 style="font-family: var(--font-heading); font-size: 2rem; color: var(--color-secondary); margin:0;">Registry Settings</h2>
+                </div>
+                
+                <div class="settings-section" style="margin-top:2rem; margin-bottom: 2rem; border-bottom: 1px dashed var(--color-border); padding-bottom: 1.5rem;">
+                    <h3 style="font-family: var(--font-heading); font-size: 1.4rem; color: var(--color-primary);">Companion Access</h3>
+                    <p style="margin-top: 0.5rem; color: var(--color-ink-soft);">Active Companion: <strong>US Letter Printable Edition</strong></p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--color-rose-dark); font-family: var(--font-typewriter);">No paid tiers or locked features. All modules are fully available.</p>
+                </div>
+
+                <div class="settings-section" style="margin-bottom: 2rem; padding-bottom: 1.5rem;">
+                    <h3 style="font-family: var(--font-heading); font-size: 1.4rem; color: var(--color-primary);">Registry Age Verification</h3>
+                    <p style="margin-top: 0.5rem; color: var(--color-ink-soft);">Age Group Status: <span id="settings-age-group" style="font-family: var(--font-typewriter); color: var(--color-secondary);">Adult (18+)</span></p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--color-ink-soft);">Content Protection filter: <strong style="color: green;">ACTIVE</strong> (Local filtering applied for safety).</p>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem; justify-content: center;">
+                    <button class="paper-btn" id="logout-btn">Close satchel & Logout</button>
+                    <button class="paper-btn" id="delete-data-btn" style="border-color: var(--color-primary); color: var(--color-primary);">Wipe Local Data</button>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <div class="pdf-footer">© 2026 The Cartographer's Satchel. ALL RIGHTS RESERVED. FOR PERSONAL REFLECTION ONLY.</div>
+
+    <!-- Script loading -->
+    <script src="regions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jayme Volstad | Operational Implementation Proof</title>
+  <meta name="description" content="Operational proof files including templates, matrix structures, operating rhythms, and verification status from Jayme Volstad's experience.">
+  <link rel="canonical" href="https://contextmuse.com/jayme/proof/operational-implementation.html">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://contextmuse.com/jayme/proof/operational-implementation.html">
+  <meta property="og:title" content="Jayme Volstad | Operational Implementation Proof">
+  <meta property="og:description" content="Operational proof files including templates, matrix structures, operating rhythms, and verification status from Jayme Volstad's experience.">
+  <meta property="og:image" content="https://contextmuse.com/jayme/og-image.png">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://contextmuse.com/jayme/proof/operational-implementation.html">
+  <meta property="twitter:title" content="Jayme Volstad | Operational Implementation Proof">
+  <meta property="twitter:description" content="Operational proof files including templates, matrix structures, operating rhythms, and verification status from Jayme Volstad's experience.">
+  <meta property="twitter:image" content="https://contextmuse.com/jayme/og-image.png">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22 fill=%22%238B7355%22 font-family=%22Georgia,serif%22>V</text></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .status-header-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.3rem 0.8rem;
+      border: 1px dashed #8B7355;
+      color: #8B7355;
+      background-color: rgba(139, 115, 85, 0.05);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 2rem;
+      font-weight: 600;
+    }
+    .proof-section {
+      margin-bottom: 4rem;
+      border-left: 1px solid var(--rule-color);
+      padding-left: 1.5rem;
+      scroll-margin-top: 120px; /* Offset for header */
+    }
+    .proof-section h2 {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+    .proof-section h2::after {
+      display: none;
+    }
+    .proof-subheader {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-accent);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .artifact-box {
+      border: 1px solid var(--rule-color);
+      padding: 1.5rem;
+      background-color: #FFFFFF;
+      margin-top: 1.5rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .visual-label-overlay {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: #8B7355;
+      background: rgba(248, 247, 244, 0.9);
+      padding: 2px 6px;
+      border: 1px solid #D9D4CB;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .reconstruction-notice {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--rule-color);
+      padding-top: 0.8rem;
+      margin-top: 1.2rem;
+      font-style: italic;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid var(--rule-color);
+      padding: 0.5rem;
+      text-align: left;
+    }
+    th {
+      background-color: rgba(217, 212, 203, 0.1);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-accent);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="../index.html" class="logo">VOLSTAD</a>
+      <nav>
+        <ul>
+          <li><a href="../index.html">Portfolio Home</a></li>
+          <li><a href="index.html" class="active">Proof Library</a></li>
+          <li><a href="mailto:jayme@contextmuse.com">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="container" style="padding-top: 150px; padding-bottom: 6rem;">
+    <div class="status-header-badge">VERIFIED EXPERIENCE + RECONSTRUCTED TEMPLATES</div>
+    
+    <span class="label-mono">Operational Proof File</span>
+    <h1 style="font-size: clamp(2.5rem, 6vw, 4.5rem); margin-bottom: 2.5rem; text-transform: none;">Operational Implementation</h1>
+
+    <p class="lead" style="max-width: 800px; margin-bottom: 4rem;">
+      This document connects Jayme's operational philosophies directly to reconstructed evidence from her experience in high-volume, time-sensitive culinary systems.
+    </p>
+
+    <!-- CASE BRIEF A: MULTI-CONCEPT OPERATIONS -->
+    <section id="multi-concept" class="proof-section">
+      <span class="proof-subheader">Case Brief 01 &bull; Verified Experience</span>
+      <h2>Leading Multi-Concept Pastry Operations</h2>
+
+      <div class="grid-2" style="margin-bottom: 2rem;">
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">A. Claim</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem; line-height: 1.5;">
+            Jayme can lead a direct team while coordinating execution across multiple functions, concepts, and people outside her reporting structure.
+          </p>
+        </div>
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">B. Context</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem; line-height: 1.5;">
+            Jayme led pastry operations for approximately 16 team members and coordinated cross-functional execution across three restaurant concepts. Other chefs, service employees, inventory stakeholders, and contributors across the three concepts did not report directly to her but depended on and contributed to the shared execution.
+          </p>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem; line-height: 1.5;">
+            The operation required moving continuously among brunch production, charcuterie boards, plated desserts, high-volume dough and pastry production, weddings, private events, concept-specific menus, and frequent special pop-ups. This required changing priorities and balancing overlapping workstreams with different production methods, staffing needs, equipment requirements, service deadlines, transportation needs, and quality standards.
+          </p>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem; line-height: 1.5;">
+            She also developed the pastry program and operational requirements for a third concept while continuing to manage production responsibilities across the existing concepts.
+          </p>
+        </div>
+      </div>
+
+      <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; color: var(--color-accent); display: block; margin-top: 2rem; margin-bottom: 0.5rem;">Operational Responsibilities</strong>
+      <ul style="line-height: 1.6; font-size: 0.95rem; margin-bottom: 2rem; padding-left: 1.25rem;">
+        <li>Establishing production priorities across overlapping schedules</li>
+        <li>Assigning work based on team capability and capacity</li>
+        <li>Coordinating inventory, ingredient allocation, and ordering needs</li>
+        <li>Managing equipment and production-space constraints (such as oven sharing)</li>
+        <li>Aligning deadlines across multiple concepts and transportation schedules</li>
+        <li>Coordinating with other chefs, service teams, and external contributors</li>
+        <li>Planning transportation, logistics, and delivery requirements between concepts</li>
+        <li>Maintaining recipe, plating, sanitation, and quality standards</li>
+        <li>Training and cross-training pastry staff across different experience levels</li>
+        <li>Adjusting assignments and production plans when staffing, equipment, ingredients, timing, or demand changed</li>
+      </ul>
+
+      <!-- Reconstructed Artifacts for Multi-Concept -->
+      <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; color: var(--color-accent); display: block; margin-bottom: 1rem;">Reconstructed Planning Artifacts</strong>
+
+      <!-- Artifact 1: Multi-Concept Production Board -->
+      <div class="artifact-box" style="margin-bottom: 2rem;">
+        <div class="visual-label-overlay">RECONSTRUCTED ARTIFACT</div>
+        <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; display: block; margin-bottom: 0.5rem;">1. Multi-Concept Production Board</strong>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; font-style: italic;">
+          A weekly view of production requirements, deadlines, owners, dependencies, equipment needs, and delivery destinations.
+        </p>
+        <pre style="font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.45; background-color: #F8F7F4; padding: 1rem; border: 1px solid #D9D4CB; overflow-x: auto; margin: 0;">
+[WEEKLY MULTI-CONCEPT PRODUCTION BOARD]
+Week of: 2026-06-15
+
+-----------------------------------------------------------------------------------------
+Concept A (High-Volume Bakery/Brunch) | Destination: Cafe Concept A | Temp: 375F Oven
+- Prep: Brioche dough (150 par)       | Owner: Baker Alex   | Deadline: 05:30 | Done: [x]
+- Bake: Croissants (200 par)          | Owner: Cook Sam     | Deadline: 06:30 | Done: [x]
+-----------------------------------------------------------------------------------------
+Concept B (Plated Desserts & Events)  | Destination: Bistro Concept B | Temp: 325F Oven/Cold Room
+- Prep: Custard bases (60 par)        | Owner: Cook Sarah   | Dependency: Milk order
+- Bake: Sponge cakes (40 par)         | Owner: Baker Alex   | Deadline: 10:00 | Done: [/]
+-----------------------------------------------------------------------------------------
+Concept C (Charcuterie & Pop-ups)     | Destination: Event Space C | Prep area: Cold Table 2
+- Prep: Flatbreads & crackers (300 par)| Owner: Baker Alex   | Deadline: 12:00 | Done: [ ]
+- Build: Charcuterie boards (50 par)  | Owner: Cook Sarah   | Deadline: 15:00 | Done: [ ]
+-----------------------------------------------------------------------------------------
+Delivery Coordinator Handoff Check (FOH / Logistics Team):
+- CAFE: Delivery vehicle departure at 06:45. Verified by: Driver Pat
+- BISTRO: Delivery vehicle departure at 10:30. Verified by: Driver Pat</pre>
+        <p class="reconstruction-notice" style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); font-style: italic; border-top: 1px solid var(--rule-color); padding-top: 0.8rem;">
+          <strong>RECONSTRUCTED ARTIFACT:</strong> This template is based on Jayme Volstad’s verified operational experience. It demonstrates the planning or coordination structure involved and is not presented as an original preserved employer document.
+        </p>
+      </div>
+
+      <!-- Artifact 2: Team Capability & Assignment Matrix -->
+      <div class="artifact-box" style="margin-bottom: 2rem;">
+        <div class="visual-label-overlay">RECONSTRUCTED ARTIFACT</div>
+        <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; display: block; margin-bottom: 0.5rem;">2. Team Capability & Assignment Matrix</strong>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; font-style: italic;">
+          A structure for matching people to work based on skill, readiness, capacity, and development needs.
+        </p>
+        <pre style="font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.45; background-color: #F8F7F4; padding: 1rem; border: 1px solid #D9D4CB; overflow-x: auto; margin: 0;">
+[TEAM CAPABILITY & ASSIGNMENT MATRIX]
+
+Team Member | Prep Skill | Plating Skill | Event Ready | Current Shift Cap | Development Focus
+-------------------------------------------------------------------------------------------------
+Baker Alex  | Level 4    | Level 2       | Yes         | 40 hrs (Full)     | Scaling & Lamination
+Cook Sam    | Level 3    | Level 3       | Yes         | 32 hrs (Full)     | Plated desserts speed
+Cook Sarah  | Level 2    | Level 4       | Yes         | 40 hrs (Full)     | Custom cake decorating
+Baker Jess  | Level 1    | Level 1       | No          | 20 hrs (Part)     | Standard yeast doughs
+-------------------------------------------------------------------------------------------------
+Capability Definitions:
+Level 4: Master (independent scaling, troubleshooting, speed)
+Level 3: Proficient (executes complex recipes independently)
+Level 2: Basic (requires supervision for complex recipes, prep ready)
+Level 1: Novice (in training, shadow work only)</pre>
+        <p class="reconstruction-notice" style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); font-style: italic; border-top: 1px solid var(--rule-color); padding-top: 0.8rem;">
+          <strong>RECONSTRUCTED ARTIFACT:</strong> This template is based on Jayme Volstad’s verified operational experience. It demonstrates the planning or coordination structure involved and is not presented as an original preserved employer document.
+        </p>
+      </div>
+
+      <!-- Artifact 3: Third-Concept Operational Readiness Map -->
+      <div class="artifact-box" style="margin-bottom: 2rem;">
+        <div class="visual-label-overlay">RECONSTRUCTED ARTIFACT</div>
+        <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; display: block; margin-bottom: 0.5rem;">3. Third-Concept Operational Readiness Map</strong>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; font-style: italic;">
+          A structured view of menu needs, recipes, ingredients, equipment, staffing, training, storage, production flow, quality standards, and handoffs.
+        </p>
+        <pre style="font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.45; background-color: #F8F7F4; padding: 1rem; border: 1px solid #D9D4CB; overflow-x: auto; margin: 0;">
+[THIRD-CONCEPT OPERATIONAL READINESS MAP]
+Status: Pastry Program & Operational Requirements Development
+
+1. MENU & RECIPE SYSTEM
+   - Standardized recipes by weight (grams) for 6 new plated desserts.
+   - Quality checklists (visual references, texture parameters, temperature windows).
+2. EQUIPMENT & LAYOUT ALIGNMENT
+   - Dedicated pastry oven allocation: 13:00 - 15:30 daily.
+   - Dedicated refrigerated prep space (Table 3) cleared by hot-food prep by 12:30.
+3. STAFFING & TRAINING SCHEDULE
+   - Cross-train Concept A/B cooks on new recipes (3 days shadow shift).
+   - Training checks: Observation, explanation, supervised repetition, readiness sign-off.
+4. STORAGE & PRODUCTION FLOW
+   - Par storage: Dedicated raw ingredient dry rack (shelf 4) & walk-in speed rack (slot 6).
+   - Cold holding: Holding boxes verified at 38F with hourly log verification.</pre>
+        <p class="reconstruction-notice" style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); font-style: italic; border-top: 1px solid var(--rule-color); padding-top: 0.8rem;">
+          <strong>RECONSTRUCTED ARTIFACT:</strong> This template is based on Jayme Volstad’s verified operational experience. It demonstrates the planning or coordination structure involved and is not presented as an original preserved employer document.
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 4rem;">
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">D. What It Demonstrates</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem; line-height: 1.5;">
+            Team leadership, multi-unit and multi-concept coordination, cross-functional influence, operational implementation, capacity planning, operational prioritization, dependency management, quality systems, training and knowledge transfer, and exception handling.
+          </p>
+        </div>
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">E. Validation Status</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem; line-height: 1.5;">
+            The responsibilities and scale described are verified experience. The displayed artifacts are reconstructed representations created to demonstrate the planning and coordination structures involved.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASE BRIEF B: TRAINING, STANDARDIZATION & CATERING -->
+    <section id="high-volume-catering" class="proof-section">
+      <span class="proof-subheader">Case Brief 02 &bull; Verified Experience</span>
+      <h2>Training, Recipe Standardization & High-Volume Catering</h2>
+
+      <div class="grid-2" style="margin-bottom: 2rem;">
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">A. Claim</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem; line-height: 1.5;">
+            Jayme can translate production knowledge into repeatable training and documentation while coordinating high-volume delivery under strict time constraints.
+          </p>
+        </div>
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">B. Context</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem; line-height: 1.5;">
+            At Gold Tooth Tony’s, Jayme coordinated training procedures across production work, standardized recipes and production expectations, translated methods into repeatable steps and quality checkpoints, and helped team members with different experience levels execute consistently.
+          </p>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem; line-height: 1.5;">
+            She also planned and coordinated pastry production for large weddings, private events, and special service demands, aligning client expectations, menu requirements, production deadlines, presentation standards, transportation, and event handoffs.
+          </p>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem; line-height: 1.5;">
+            She also coordinated catering orders of up to 500 pizzas by translating customer requirements into batch schedules, preparation milestones, staffing assignments, oven capacity, cutting and packaging flow, count verification, pickup or delivery timing, and clear handoffs while regular service continued.
+          </p>
+        </div>
+      </div>
+
+      <!-- Reconstructed Artifacts for Catering -->
+      <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; color: var(--color-accent); display: block; margin-bottom: 1rem;">Reconstructed Planning Artifacts</strong>
+
+      <!-- Artifact 1: Standardized Recipe & Training Sheet -->
+      <div class="artifact-box" style="margin-bottom: 2rem;">
+        <div class="visual-label-overlay">RECONSTRUCTED ARTIFACT</div>
+        <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; display: block; margin-bottom: 0.5rem;">1. Standardized Recipe & Training Sheet</strong>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; font-style: italic;">
+          Includes yield, ingredients by weight, preparation sequence, quality checkpoints, common errors, holding instructions, and trainer sign-off.
+        </p>
+        <pre style="font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.45; background-color: #F8F7F4; padding: 1rem; border: 1px solid #D9D4CB; overflow-x: auto; margin: 0;">
+[STANDARDIZED RECIPE & TRAINING SHEET]
+Recipe Name: Detroit Style Dough (High-Hydration)
+Target Yield: 24 Pans (700g per pan)
+
+Ingredients (by weight):
+- High-Gluten Flour:  10,000g  (100.0%)
+- Water (65F):         7,200g  ( 72.0%)
+- Instant Yeast:         120g  (  1.2%)
+- Kosher Salt:           250g  (  2.5%)
+- Olive Oil:             200g  (  2.0%)
+
+Sequence of Operations:
+1. Autolyse: Mix flour and water on speed 1 for 3 mins. Rest for 20 mins.
+2. Mix: Add yeast and salt. Mix on speed 2 for 8 mins until gluten window forms.
+3. Bulk Ferment: 60 mins at room temp (72F). Stretch and fold at 30 mins.
+4. Scale & Portion: Portion into oiled pans (700g each). Press flat, proof for 4 hours.
+
+Quality Checkpoints:
+- Dough temp post-mix: 74F to 76F. (Critical: If >78F, move to walk-in immediately).
+- Pan proofing: Bubbles must be active, dough must reach corners.
+
+Trainer Sign-off: [ ] Trainee demonstrated portioning & pan stretching to standard.</pre>
+        <p class="reconstruction-notice" style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); font-style: italic; border-top: 1px solid var(--rule-color); padding-top: 0.8rem;">
+          <strong>RECONSTRUCTED ARTIFACT:</strong> This template is based on Jayme Volstad’s verified operational experience. It demonstrates the planning or coordination structure involved and is not presented as an original preserved employer document.
+        </p>
+      </div>
+
+      <!-- Artifact 2: 500-Pizza Production Run-of-Show -->
+      <div class="artifact-box" style="margin-bottom: 2rem;">
+        <div class="visual-label-overlay">RECONSTRUCTED ARTIFACT</div>
+        <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; display: block; margin-bottom: 0.5rem;">2. 500-Pizza Production Run-of-Show</strong>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; font-style: italic;">
+          Includes order deadline, batch sequencing, equipment capacity, prep milestones, assigned owners, packaging flow, count verification, and pickup or delivery handoff.
+        </p>
+        <pre style="font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.45; background-color: #F8F7F4; padding: 1rem; border: 1px solid #D9D4CB; overflow-x: auto; margin: 0;">
+[500-PIZZA PRODUCTION RUN-OF-SHOW]
+Event: High-Volume Corporate Catering | Order Volume: 500 Detroit Pizzas
+
+Timeline & Sequences (Regular Service Continues on Line 1):
+T-24 Hours: Ingredient Prep (Baker Alex)
+  - Portion & pan 500 doughs. Load onto walk-in racks (Racks 1-3).
+T-4 Hours: Station Setup (Cook Sam)
+  - Shred 150 lbs of cheese blend. Pre-portion sauce batches (50 buckets).
+T-2 Hours: Bake Sequencing (Oven Capacity: 40 pizzas/run | Oven Temp: 550F)
+  - Run 1 (13:00): 40 Pepperoni  | Owner: Cook Sam   | Cut/Pack: Baker Alex
+  - Run 2 (13:12): 40 Cheese     | Owner: Cook Sarah | Cut/Pack: Trainee Jess
+  - Run 3 (13:24): 40 Pepperoni  | Owner: Cook Sam   | Cut/Pack: Baker Alex
+  [Repeat 12 runs total to complete 480 plus 20 buffer]
+T-15 Mins: Packaging & Verification (Pastry/Ops Lead Jayme)
+  - Verify box counts against invoice. Quality check: cheese caramelization, crust height.
+T-0: Delivery Pick-up Handoff (Logistics Lead)
+  - Load insulated transport carriers. Sign-off invoice.</pre>
+        <p class="reconstruction-notice" style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); font-style: italic; border-top: 1px solid var(--rule-color); padding-top: 0.8rem;">
+          <strong>RECONSTRUCTED ARTIFACT:</strong> This template is based on Jayme Volstad’s verified operational experience. It demonstrates the planning or coordination structure involved and is not presented as an original preserved employer document.
+        </p>
+      </div>
+
+      <!-- Artifact 3: Training Procedure Map -->
+      <div class="artifact-box" style="margin-bottom: 2rem;">
+        <div class="visual-label-overlay">RECONSTRUCTED ARTIFACT</div>
+        <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; display: block; margin-bottom: 0.5rem;">3. Training Procedure Map</strong>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; font-style: italic;">
+          Includes observation, explanation, demonstration, supervised repetition, readiness check, feedback, and independent execution.
+        </p>
+        <pre style="font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.45; background-color: #F8F7F4; padding: 1rem; border: 1px solid #D9D4CB; overflow-x: auto; margin: 0;">
+[TRAINING PROCEDURE MAP]
+Framework: Peer Onboarding & Recipe Standardization
+
+Step 1: Observation (Readiness Level: Novice)
+  - Trainee shadows experienced cook for 2 full shifts, observing raw prep, oven schedules, and clean-down routines.
+Step 2: Observation & Explanation (Readiness Level: Apprentice)
+  - Trainer explains the "Why" (e.g., autolyse time, hydration math, blast chilling windows).
+Step 3: Supervised Repetition (Readiness Level: Practicing)
+  - Trainee performs prep under direct supervision. Trainer stops and corrects errors immediately.
+Step 4: Readiness Check (Readiness Level: Checked)
+  - Trainee performs a full batch independently. Product is audited for size, weight, and baking grade.
+Step 5: Independent Execution (Readiness Level: Proficient)
+  - Trainee takes ownership of the station shift. Shift logs are reviewed bi-weekly.</pre>
+        <p class="reconstruction-notice" style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); font-style: italic; border-top: 1px solid var(--rule-color); padding-top: 0.8rem;">
+          <strong>RECONSTRUCTED ARTIFACT:</strong> This template is based on Jayme Volstad’s verified operational experience. It demonstrates the planning or coordination structure involved and is not presented as an original preserved employer document.
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 4rem;">
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">D. What It Demonstrates</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem; line-height: 1.5;">
+            Training coordination, knowledge transfer, process standardization, high-volume production planning, workload sequencing, ownership and handoffs, quality checkpoints, and deadline-based execution. It also demonstrates capacity planning, workforce assignment, production sequencing, and operational risk management while maintaining normal operations during exceptional demand.
+          </p>
+        </div>
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">E. Validation Status</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem; line-height: 1.5;">
+            Jayme’s training, recipe-standardization, and high-volume catering responsibilities are verified experience. The displayed documents are reconstructed templates showing how those responsibilities can be made visible and transferable.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION C: TRANSLATING STAKEHOLDER REQUIREMENTS INTO EXECUTION -->
+    <section id="stakeholder-requirements" class="proof-section" style="margin-bottom: 4rem;">
+      <span class="proof-subheader">Operational Framework &bull; Verified Experience</span>
+      <h2>Translating Stakeholder Requirements Into Execution</h2>
+      <p style="font-size: 1.05rem; line-height: 1.6; margin-bottom: 2rem; max-width: 850px;">
+        Jayme routinely translated different stakeholder requirements into coordinated production plans.
+      </p>
+
+      <div class="grid-2" style="margin-bottom: 2rem;">
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; display: block; margin-bottom: 0.5rem;">Stakeholders Included:</strong>
+          <ul style="line-height: 1.6; font-size: 0.95rem; padding-left: 1.25rem;">
+            <li>Chefs and concept leadership</li>
+            <li>Pastry team members</li>
+            <li>Service teams (Front of House)</li>
+            <li>Inventory and purchasing stakeholders</li>
+            <li>Catering customers</li>
+            <li>Wedding and event clients</li>
+            <li>Contributors outside the direct pastry department</li>
+            <li>Employees responsible for transportation, service, or final handoff</li>
+          </ul>
+        </div>
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; display: block; margin-bottom: 0.5rem;">Coordination Process Flow:</strong>
+          <ol style="line-height: 1.6; font-size: 0.95rem; padding-left: 1.25rem;">
+            <li><strong>Clarify the required outcome:</strong> Define raw specifications, client requests, and final presentation details.</li>
+            <li><strong>Identify constraints:</strong> Audit timing, quality baselines, raw inventory, staffing levels, and equipment capacity.</li>
+            <li><strong>Translate into role-level work:</strong> Break down bulk specifications into station prep lists and scheduled tasks.</li>
+            <li><strong>Define ownership and checkpoints:</strong> Set names, milestones, quality checks, and handoff rules.</li>
+            <li><strong>Communicate changes early:</strong> Push schedule alerts out while there is still time to adjust paths.</li>
+            <li><strong>Verify execution and capture lessons:</strong> Check final counts/temps and update checklists for the next cycle.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: UNDERSTAND BEFORE PRESCRIBING -->
+    <section id="understand" class="proof-section">
+      <span class="proof-subheader">Operational Principle 01</span>
+      <h2>Understand Before Prescribing</h2>
+      
+      <div class="grid-2">
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">A. Claim</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            Proposing operational adjustments requires understanding the current workflow, individual workloads, and existing constraints. We translate different team perspectives into a shared checklist to reduce verbal ambiguity.
+          </p>
+        </div>
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">B. Context</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            In high-volume kitchens, prep lists often fail because they are designed from theoretical par requirements rather than actual station capacity, cooling times, or oven-sharing limitations.
+          </p>
+        </div>
+      </div>
+
+      <div class="artifact-box">
+        <div class="visual-label-overlay">Reconstructed template</div>
+        <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; color: var(--color-accent); display: block; margin-bottom: 0.5rem; margin-right: 150px;">C. Artifact: Reconstructed Pastry Production Handoff & Prep Standard</strong>
+        
+        <div style="font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.45; background-color: #F8F7F4; padding: 1rem; border: 1px solid #D9D4CB; margin-top: 1rem;">
+          [Reconstructed template]
+          [PASTRY STATION - DAILY PRODUCTION PAR SHEET & TIMELINE]
+          
+          Shift Ingestion Check:
+          [ ] Verify inventory on hand (Target vs. Actual)
+          [ ] Check holding temperature log (holding window check)
+          [ ] Review evening event orders
+          
+          Oven Capacity Sharing Schedule:
+          - 06:00 - 08:30: Pastry Shells & Brioche (Oven Temp: 375F)
+          - 08:30 - 10:00: Macarons & Meringues (Oven Temp: 275F)
+          - 10:00 - 11:30: Sponges & Custards (Oven Temp: 325F)
+          
+          Station Handoff Standards:
+          1. Clean-down: All trays racked and labeled with date/timestamp.
+          2. Deficit Alert: Log any ingredient dropping below 1.5x daily par.
+          3. Equipment check: Confirm holding cabinets are active and set to 140F.
+        </div>
+
+        <p class="reconstruction-notice">
+          RECONSTRUCTED ARTIFACT: This template is based on Jayme Volstad’s verified operational experience. It demonstrates the planning or coordination structure involved and is not presented as an original preserved employer document.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">D. What It Demonstrates</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            This artifact demonstrates a method designed to coordinate oven sharing and cooling cycles under time pressure, reducing physical bottlenecks and planning around static equipment constraints.
+          </p>
+        </div>
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">E. Validation Status</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            <strong>Tested:</strong> Used to structure timelines in high-volume kitchen prep environments. <br>
+            <strong>Untested:</strong> Has not been verified or implemented in software-driven task systems or automated scheduling pipelines.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; display: block;">F. Next Test</strong>
+        <p style="font-size: 0.95rem; margin-top: 0.4rem; margin-bottom: 0;">
+          Survey kitchen staff weekly to track whether the schedule aligns with actual oven availability or if overlapping preparation requires a dynamic rescheduling helper.
+        </p>
+      </div>
+      <p style="font-size: 0.95rem; font-style: italic; margin-top: 1.5rem; border-top: 1px dashed var(--rule-color); padding-top: 1rem; max-width: 800px;">
+        <strong>Grounded Example:</strong> Before changing production or training procedures, understand how different stations, chefs, service teams, and concepts depend on the work.
+      </p>
+    </section>
+
+    <!-- SECTION 2: OWNERSHIP MAKES SYSTEMS FUNCTIONAL -->
+    <section id="ownership" class="proof-section">
+      <span class="proof-subheader">Operational Principle 02</span>
+      <h2>Ownership Makes Systems Functional</h2>
+      
+      <div class="grid-2">
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">A. Claim</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            A system cannot function when responsibility is vague. Every recurring task must have a designated owner, a deadline, a clear completion standard, and an escalation path.
+          </p>
+        </div>
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">B. Context</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            Shared kitchen stations often experience breakdown because cleanup and restocking tasks are treated as "everyone's job," which leads to them being ignored during busy rushes.
+          </p>
+        </div>
+      </div>
+
+      <div class="artifact-box">
+        <div class="visual-label-overlay">Reconstructed template</div>
+        <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; color: var(--color-accent); display: block; margin-bottom: 0.5rem; margin-right: 150px;">C. Artifact: Reconstructed Station Ownership Standard Check</strong>
+        <div style="font-family: var(--font-mono); font-size: 0.75rem; color: #8B7355; margin-bottom: 0.5rem; font-weight: bold;">[Reconstructed template]</div>
+        <div class="table-container" style="margin-top: 1rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Designated Owner</th>
+                <th>Standard of Completion</th>
+                <th>Escalation Path (If Broken)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Inventory Count</strong></td>
+                <td>Pastry Lead</td>
+                <td>All items counted, logged to par sheet by 08:00 AM</td>
+                <td>Report missing stock to Chef by 08:15 AM</td>
+              </tr>
+              <tr>
+                <td><strong>Holding Oven Clean</strong></td>
+                <td>AM Station Cook</td>
+                <td>Ovens empty, racks washed, heating verified at 140F</td>
+                <td>Report mechanical issues to Sous Chef</td>
+              </tr>
+              <tr>
+                <td><strong>Handoff Restock</strong></td>
+                <td>PM Station Cook</td>
+                <td>Prep table stocked with 1.5x daily pars by 03:00 PM</td>
+                <td>Alert AM Lead for immediate prep help</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="reconstruction-notice">
+          RECONSTRUCTED ARTIFACT: This template is based on Jayme Volstad’s verified operational experience. It demonstrates the planning or coordination structure involved and is not presented as an original preserved employer document.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">D. What It Demonstrates</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            This template is intended to assign clear, role-level task ownership, ensuring that checking and escalating operational issues is built into the workflow.
+          </p>
+        </div>
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">E. Validation Status</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            <strong>Tested:</strong> Used manually during pastry and production shifts. <br>
+            <strong>Untested:</strong> Outcomes such as reduced turnaround delays or decreased waste percentages have not been audited in a controlled study.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; display: block;">F. Next Test</strong>
+        <p style="font-size: 0.95rem; margin-top: 0.4rem; margin-bottom: 0;">
+          Audit the station checklist twice weekly to identify whether recurring task failures stem from ownership confusion or staff capacity shortages.
+        </p>
+      </div>
+      <p style="font-size: 0.95rem; font-style: italic; margin-top: 1.5rem; border-top: 1px dashed var(--rule-color); padding-top: 1rem; max-width: 800px;">
+        <strong>Grounded Example:</strong> Large orders and multi-concept production require named owners, deadlines, quality checkpoints, handoffs, and escalation paths.
+      </p>
+    </section>
+
+    <!-- SECTION 3: CONTRIBUTION OVER RECOGNITION -->
+    <section id="contribution" class="proof-section">
+      <span class="proof-subheader">Operational Principle 03</span>
+      <h2>Contribution Over Recognition</h2>
+      
+      <div class="grid-2">
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">A. Claim</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            Team coordination should prioritize matching work to individual strengths, constraints, and capacity over rigid hierarchy or competing individual egos.
+          </p>
+        </div>
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">B. Context</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            Kitchen environments struggle during catering peaks when roles are assigned purely by rank rather than pairing experienced staff with less-trained team members for specific sub-tasks.
+          </p>
+        </div>
+      </div>
+
+      <div class="artifact-box">
+        <div class="visual-label-overlay">Reconstructed template</div>
+        <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; color: var(--color-accent); display: block; margin-bottom: 0.5rem; margin-right: 150px;">C. Artifact: Reconstructed Team Strengths & Task Matrix</strong>
+        <div style="font-family: var(--font-mono); font-size: 0.75rem; color: #8B7355; margin-bottom: 0.5rem; font-weight: bold;">[Reconstructed template]</div>
+        <div class="table-container" style="margin-top: 1rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Operational Role</th>
+                <th>Core Skill Required</th>
+                <th>Primary Assignee</th>
+                <th>Coordinating Support / Shadow</th>
+                <th>Capacity / Constraint Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Event Prep (High Volume)</strong></td>
+                <td>Speed, recipe scaling</td>
+                <td>Senior Baker</td>
+                <td>Prep Assistant (for training)</td>
+                <td>Must complete before 11:30 AM oven cut-off</td>
+              </tr>
+              <tr>
+                <td><strong>Detail Finish & Plating</strong></td>
+                <td>Precision, quality control</td>
+                <td>Chef de Partie</td>
+                <td>Pastry Lead (for oversight)</td>
+                <td>Station requires 100% focus during plate-up</td>
+              </tr>
+              <tr>
+                <td><strong>Service Recovery</strong></td>
+                <td>Problem-solving, communication</td>
+                <td>Sous Chef</td>
+                <td>FOH Supervisor</td>
+                <td>Handles customer changes and order shortages</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="reconstruction-notice">
+          RECONSTRUCTED ARTIFACT: This template is based on Jayme Volstad’s verified operational experience. It demonstrates the planning or coordination structure involved and is not presented as an original preserved employer document.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">D. What It Demonstrates</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            This matrix creates a visible method for matching tasks to team capabilities, helping to cross-train staff members while maintaining service quality during peaks.
+          </p>
+        </div>
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">E. Validation Status</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            <strong>Tested:</strong> Used to manage staff rotations and event prep tasks. <br>
+            <strong>Untested:</strong> Impact on training speed or overall labor cost efficiency has not been statistically measured.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; display: block;">F. Next Test</strong>
+        <p style="font-size: 0.95rem; margin-top: 0.4rem; margin-bottom: 0;">
+          Audit the matrix bi-weekly to check if prep assistant training tasks are translating to faster independent prep runs.
+        </p>
+      </div>
+      <p style="font-size: 0.95rem; font-style: italic; margin-top: 1.5rem; border-top: 1px dashed var(--rule-color); padding-top: 1rem; max-width: 800px;">
+        <strong>Grounded Example:</strong> The work depended on coordinating chefs, pastry employees, service staff, inventory stakeholders, and other contributors whose strengths and responsibilities crossed departmental boundaries.
+      </p>
+    </section>
+
+    <!-- SECTION 4: MISTAKES REQUIRE LEARNING -->
+    <section id="learning" class="proof-section">
+      <span class="proof-subheader">Operational Principle 04</span>
+      <h2>Mistakes Require Ownership, Repair, and Learning</h2>
+      
+      <div class="grid-2">
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">A. Claim</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            Operational failures should not be reduced to individual blame. We must analyze whether handoffs, tools, training, or scheduling constraints caused the breakdown to update the operating cycle.
+          </p>
+        </div>
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">B. Context</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            A catering delivery was delayed because raw pastry inventory failed to cool within the standard window, forcing late baking and subsequent delivery delay.
+          </p>
+        </div>
+      </div>
+
+      <div class="artifact-box">
+        <div class="visual-label-overlay">Reconstructed template</div>
+        <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; color: var(--color-accent); display: block; margin-bottom: 0.5rem; margin-right: 150px;">C. Artifact: Reconstructed Failure Analysis Log</strong>
+        
+        <div style="font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.45; background-color: #F8F7F4; padding: 1rem; border: 1px solid #D9D4CB; margin-top: 1rem;">
+          [Reconstructed template]
+          [FAILURE ANALYSIS LOG]
+          
+          1. Incident: Late catering delivery (15-minute delay).
+          2. Immediate Repair: Contacted guest, applied discount, sent backup server.
+          3. Root Cause Investigation:
+             - Decision Owner: AM Prep Lead.
+             - Process failure: Custard was hot-racked directly into holding cooler, breaching cooling rate window.
+             - System constraint: Cooling rack was congested with bread dough.
+          4. Corrective System Update:
+             - Restructured cooling priority layout.
+             - Dedicated blast chiller slots mapped for event custards.
+             - Updated handoff sign-off to include cooling temperature check.
+        </div>
+
+        <p class="reconstruction-notice">
+          RECONSTRUCTED ARTIFACT: This template is based on Jayme Volstad’s verified operational experience. It demonstrates the planning or coordination structure involved and is not presented as an original preserved employer document.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">D. What It Demonstrates</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            This log provides a repeatable structure for analyzing breakdowns, separating immediate guest recovery from long-term process updates to prevent recurring bottlenecks.
+          </p>
+        </div>
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">E. Validation Status</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            <strong>Tested:</strong> Used as a shift feedback log to adjust kitchen setups. <br>
+            <strong>Untested:</strong> The rate of recurring system breakdowns has not been compared between log-using and non-log-using operations.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; display: block;">F. Next Test</strong>
+        <p style="font-size: 0.95rem; margin-top: 0.4rem; margin-bottom: 0;">
+          Review the log during weekly team syncs to verify if corrective slot assignments solved the custard cooling issue over the next 10 events.
+        </p>
+      </div>
+      <p style="font-size: 0.95rem; font-style: italic; margin-top: 1.5rem; border-top: 1px dashed var(--rule-color); padding-top: 1rem; max-width: 800px;">
+        <strong>Grounded Example:</strong> Production errors, timing failures, missing ingredients, unclear handoffs, and inconsistent execution should inform updated recipes, training, checklists, assignments, and future production cycles.
+      </p>
+    </section>
+
+    <!-- SECTION 5: OPERATING RHYTHM -->
+    <section id="operating-rhythm" class="proof-section">
+      <span class="proof-subheader">Operational Framework</span>
+      <h2>Operating Rhythm</h2>
+      
+      <div class="grid-2">
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">A. Claim</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            An operating rhythm is a management cycle intended to turn business priorities into coordinated shift execution. It maps daily checks, blocker reviews, and feedback cycles into a predictable weekly routine.
+          </p>
+        </div>
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">B. Context</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            Kitchen operations struggle with shift drift, where different shift supervisors enforce different standards, leading to inconsistent inventory levels and mismatched task completions.
+          </p>
+        </div>
+      </div>
+
+      <div class="artifact-box">
+        <div class="visual-label-overlay">Reconstructed template</div>
+        <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; color: var(--color-accent); display: block; margin-bottom: 0.5rem; margin-right: 150px;">C. Artifact: Reconstructed Weekly Operating Rhythm Checklist</strong>
+        
+        <div style="font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.45; background-color: #F8F7F4; padding: 1rem; border: 1px solid #D9D4CB; margin-top: 1rem;">
+          [Reconstructed template]
+          [WEEKLY OPERATING RHYTHM SCHEDULE]
+          
+          Daily (Shift Checklists):
+          - AM Shift Opening: Inventory validation, par assignment (AM Cook).
+          - Mid-day Handoff: Clean-down review, replenishment count (AM Lead to PM Cook).
+          - PM Closing: Waste logging, cleaning sign-off (PM Lead).
+          
+          Weekly (Operations Loop):
+          - Monday: Shift schedule release, capacity verification check.
+          - Wednesday: Inventory par adjustment based on sales trend reviews.
+          - Friday: Supplier orders audit against upcoming event volumes.
+          - Sunday: Weekly shift review sync, update Failure Log issues.
+        </div>
+
+        <p class="reconstruction-notice">
+          RECONSTRUCTED ARTIFACT: This template is based on Jayme Volstad’s verified operational experience. It demonstrates the planning or coordination structure involved and is not presented as an original preserved employer document.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">D. What It Demonstrates</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            This schedule provides a repeatable structure for aligning daily shift tasks with weekly management checks, preventing oversight on key stock and labor metrics.
+          </p>
+        </div>
+        <div>
+          <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">E. Validation Status</strong>
+          <p style="font-size: 0.95rem; margin-top: 0.4rem;">
+            <strong>Tested:</strong> Used to run weekly shifts in high-pressure kitchens. <br>
+            <strong>Untested:</strong> Checklist completion compliance and schedule efficiency metrics have not been formally tracked.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <strong style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; display: block;">F. Next Test</strong>
+        <p style="font-size: 0.95rem; margin-top: 0.4rem; margin-bottom: 0;">
+          Audit the Sunday shift review sync notes for the next month to measure whether weekly scheduling issues are resolved within one cycle.
+        </p>
+      </div>
+    </section>
+
+    <!-- Connected Proof Navigation -->
+    <div style="margin-top: 5rem; border-top: 1px solid var(--rule-color); padding-top: 2rem;">
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; font-family: var(--font-mono); font-size: 0.85rem;">
+        <div>
+          <a href="../index.html" class="action-link">← Back to Portfolio</a>
+          <a href="index.html" class="action-link" style="margin-left: 1.5rem;">Proof Library Index</a>
+        </div>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="inncontrol.html" class="action-link">← Previous Proof: INNcontrol</a>
+          <a href="knowledge-translation.html" class="action-link" style="margin-left: 1.5rem;">Next Proof: Knowledge Translation →</a>
+        </div>
+      </div>
+      <div style="margin-top: 2rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-sans);">
+        <div>Validation Status: <strong style="color: var(--color-accent); font-family: var(--font-mono); font-size: 0.75rem;">VERIFIED EXPERIENCE + RECONSTRUCTED TEMPLATES</strong></div>
+        <div>Version 1.2.0 | Last Updated: 2026-06-15</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-container" style="padding-top: 0; padding-bottom: 0;">
+      <div class="footer-name">Jayme Volstad | Operational Proof Library</div>
+      <div class="footer-nav">
+        <a href="../index.html">Portfolio Home</a>
+        <a href="index.html">Proof Index</a>
+        <a href="mailto:jayme@contextmuse.com">jayme@contextmuse.com</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

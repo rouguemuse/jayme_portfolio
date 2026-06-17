@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jayme Volstad | Signal Prototype Proof</title>
+  <meta name="description" content="Technical brief and verification status of Signal, a working operational decision-support prototype.">
+  <link rel="canonical" href="https://contextmuse.com/jayme/proof/signal.html">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://contextmuse.com/jayme/proof/signal.html">
+  <meta property="og:title" content="Jayme Volstad | Signal Prototype Proof">
+  <meta property="og:description" content="Technical brief and verification status of Signal, a working operational decision-support prototype.">
+  <meta property="og:image" content="https://contextmuse.com/jayme/og-image.png">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://contextmuse.com/jayme/proof/signal.html">
+  <meta property="twitter:title" content="Jayme Volstad | Signal Prototype Proof">
+  <meta property="twitter:description" content="Technical brief and verification status of Signal, a working operational decision-support prototype.">
+  <meta property="twitter:image" content="https://contextmuse.com/jayme/og-image.png">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22 fill=%22%238B7355%22 font-family=%22Georgia,serif%22>V</text></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .status-header-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.3rem 0.8rem;
+      border: 1px dashed #8B7355;
+      color: #8B7355;
+      background-color: rgba(139, 115, 85, 0.05);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 2rem;
+      font-weight: 600;
+    }
+    .proof-section {
+      margin-bottom: 3.5rem;
+      border-left: 1px solid var(--rule-color);
+      padding-left: 1.5rem;
+    }
+    .proof-section h2 {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-accent);
+      margin-bottom: 1rem;
+    }
+    .proof-section h2::after {
+      display: none;
+    }
+    .visual-mockup-container {
+      border: 1px solid var(--rule-color);
+      padding: 1rem;
+      background-color: #FFFFFF;
+      margin-top: 1.5rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .visual-label-overlay {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: #8B7355;
+      background: rgba(248, 247, 244, 0.9);
+      padding: 2px 6px;
+      border: 1px solid #D9D4CB;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .table-container {
+      overflow-x: auto;
+      margin: 1.5rem 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--rule-color);
+    }
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      border-bottom: 2px solid var(--text-color);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="../index.html" class="logo">VOLSTAD</a>
+      <nav>
+        <ul>
+          <li><a href="../index.html">Portfolio Home</a></li>
+          <li><a href="index.html" class="active">Proof Library</a></li>
+          <li><a href="mailto:jayme@contextmuse.com">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="container" style="padding-top: 150px; padding-bottom: 6rem;">
+    <div class="status-header-badge">WORKING PROTOTYPE + SYNTHETIC DEMONSTRATION</div>
+    
+    <span class="label-mono">Project Evidence File</span>
+    <h1 style="font-size: clamp(2.5rem, 6vw, 4.5rem); margin-bottom: 2.5rem; text-transform: none;">Signal Diagnostics</h1>
+
+    <!-- 1. CLAIM -->
+    <div class="proof-section">
+      <h2>1. Claim</h2>
+      <p style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 0;">
+        Fuzzy-schema data normalization combined with deterministic evaluation grading can reliably ingest, validate, and parse inconsistent operating records (such as shift labor logs, voids, and product mix sheets) and output transparent, explainable recommendations that help operators prioritize operational problems.
+      </p>
+    </div>
+
+    <!-- 2. CONTEXT -->
+    <div class="proof-section">
+      <h2>2. Context</h2>
+      <p style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 1rem;">
+        Independent restaurants and small-scale operations handle messy datasets daily. They generate CSV sheets from various legacy POS terminals, spreadsheets, and manual tracking templates, which prevents automated auditing.
+      </p>
+      <p style="font-size: 1rem; color: var(--text-muted); margin-bottom: 0; font-style: italic;">
+        <strong>Notice:</strong> Bistro Royale is a fictional demonstration business. All operational records and financial figures shown are synthetic. The $48,204 figure is a modeled annual opportunity generated from synthetic demonstration data. It is not verified recovered revenue or a client result.
+      </p>
+    </div>
+
+    <!-- 3. ARTIFACT -->
+    <div class="proof-section">
+      <h2>3. Artifact</h2>
+      <p style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 1.5rem;">
+        The artifact consists of a functional, browser-based offline dashboard prototype, raw data ingestion templates, and compiled diagnostic outputs.
+      </p>
+
+      <div style="display: flex; gap: 1.5rem; margin-bottom: 2rem; flex-wrap: wrap;">
+        <a href="../signal-ops-intelligence/index.html" target="_blank" class="action-link">View Prototype</a>
+        <a href="https://github.com/rouguemuse/signal-ops-intelligence" target="_blank" class="action-link">View GitHub Repository</a>
+      </div>
+
+      <!-- Synthetic Ingest Sample -->
+      <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 0.5rem;">A. Synthetic Ingest Sample (`bistro-voids.csv`)</h3>
+      <div class="visual-mockup-container">
+        <div class="visual-label-overlay">Synthetic demonstration data</div>
+        <pre style="font-family: var(--font-mono); font-size: 0.85rem; overflow-x: auto; background-color: #F8F7F4; padding: 1rem; border: 1px solid #D9D4CB; margin: 0; line-height: 1.4;">
+# Synthetic demonstration data
+tx_check_id,timestamp_date,employee_staff,check_total_amount,voided_amount,void_reason_code
+TX-100230,2026-06-05T18:12:00,Alex M.,85.00,0.00,
+TX-100231,2026-06-05T18:15:00,Sarah T.,110.00,15.00,Customer Dissatisfied
+TX-100234,2026-06-05T18:42:00,Sarah T.,90.00,30.00,Kitchen Error
+TX-100236,2026-06-05T19:10:00,Alex M.,160.00,12.00,Mistake
+TX-100237,2026-06-05T19:12:00,Sarah T.,140.00,45.00,Customer Dissatisfied</pre>
+      </div>
+
+      <!-- Synthetic Processed Report Output -->
+      <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin-top: 2rem; margin-bottom: 0.5rem;">B. Synthetic Report Output (`bistro-royale-audit.md`)</h3>
+      <div class="visual-mockup-container">
+        <div class="visual-label-overlay">Synthetic demonstration data</div>
+        <div style="font-family: var(--font-sans); font-size: 0.9rem; color: #2D3748; background-color: #F8F7F4; padding: 1.5rem; border: 1px solid #D9D4CB; line-height: 1.5;">
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; color: #8B7355; margin-bottom: 0.5rem; font-weight: bold;">[Synthetic demonstration data]</div>
+          <strong style="font-family: var(--font-mono); color: var(--color-accent); font-size: 0.75rem; display: block; margin-bottom: 0.5rem;">SIGNAL DIAGNOSTIC AUDIT REPORT [DEMONSTRATION ONLY]</strong>
+          <h4 style="font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: 0.5rem;">Bistro Royale Analysis Findings</h4>
+          <p style="font-size: 0.85rem; margin-bottom: 1rem; color: var(--text-muted);">
+            Data Quality Grade: 94/100 | Modeled Annual Opportunity Estimate: $48,204 (Synthetic demonstration data)
+          </p>
+          <hr style="border: 0; height: 1px; background-color: #D9D4CB; margin-bottom: 1rem;">
+          
+          <div style="margin-bottom: 1rem;">
+            <strong>1. Server Transaction Void Outlier: Sarah T. (Rule-31)</strong><br>
+            <span style="font-size: 0.85rem; font-family: var(--font-mono);">Severity: 13/15 | Grader Confidence: 5.0/5 (High)</span><br>
+            <span style="font-size: 0.85rem;">Observed 8.23% void rate against 1.41% peer baseline. Recommended Action Protocol: PIN override enforcement on voids. Modeled weekly opportunity recovery: $320.00.</span>
+          </div>
+
+          <div>
+            <strong>2. Shoulder Labor Leakage (Rule-14)</strong><br>
+            <span style="font-size: 0.85rem; font-family: var(--font-mono);">Severity: 11/15 | Grader Confidence: 4.3/5 (High)</span><br>
+            <span style="font-size: 0.85rem;">Payroll exceeds 45% of sales between 2:00 PM - 4:30 PM. Recommended Action Protocol: Staggered lunch schedule and delayed dinner arrivals. Modeled weekly opportunity recovery: $532.00.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- C. Product Brief & Scoping Document -->
+      <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin-top: 2rem; margin-bottom: 0.5rem;">C. Product Brief & Tradeoff Matrices</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Design Details</th>
+              <th>Tradeoff / Mitigation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Target User</strong></td>
+              <td>Independent restaurant owners and kitchen operators.</td>
+              <td>Must run locally without complex database installations.</td>
+            </tr>
+            <tr>
+              <td><strong>Core MVP</strong></td>
+              <td>CSV ingestion, schema mapper wizard, Z-score analysis, SVG charts, export options.</td>
+              <td>Omitted real-time POS integrations to prioritize instant setup and user privacy.</td>
+            </tr>
+            <tr>
+              <td><strong>Evaluation Logic</strong></td>
+              <td>Deterministic rules (Z-scores for voids, margin calculation tables) instead of opaque ML.</td>
+              <td>Lacks auto-adaptation for new types of data. Operator has controls to alter baseline thresholds.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- D. Actual Development Changelog -->
+      <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin-top: 2rem; margin-bottom: 0.5rem;">D. Actual Development Changelog</h3>
+      <ul style="list-style: none; padding-left: 0; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.6;">
+        <li>• <strong style="color: var(--color-accent);">v1.0.0 (Initial Release)</strong> - Built client-side parser, diagnostics calculator, and evaluation grading engine.</li>
+        <li>• <strong style="color: var(--color-accent);">v1.1.0 (Column Mapper Wizard)</strong> - Added human-in-the-loop mapping popups to handle header column mismatches without page failure.</li>
+        <li>• <strong style="color: var(--color-accent);">v1.2.0 (Testing Terminal)</strong> - Integrated direct browser-based unit testing assertion runner.</li>
+      </ul>
+    </div>
+
+    <!-- 4. WHAT IT DEMONSTRATES -->
+    <div class="proof-section">
+      <h2>4. What It Demonstrates</h2>
+      <p style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 0;">
+        The artifact demonstrates Jayme’s ability to design, code, and scope working systems. It displays expertise in structuring client-side validation logic, writing clean, deterministic mapping algorithms, rendering charts from raw JSON structures, and integrating responsive print layouts so that reports can be exported directly as physical print sheets.
+      </p>
+    </div>
+
+    <!-- 5. VALIDATION STATUS -->
+    <div class="proof-section">
+      <h2>5. Validation Status</h2>
+      <ul style="list-style: none; padding-left: 0; line-height: 1.6;">
+        <li style="position: relative; padding-left: 1.25rem; margin-bottom: 0.5rem;">
+          <span style="position: absolute; left: 0; color: var(--color-accent);">•</span> <strong>Tested:</strong> Browser tests successfully check the data parser, diagnostic averages, and threshold rules using mock vectors. The client-side dashboard renders consistently across desktop viewports.
+        </li>
+        <li style="position: relative; padding-left: 1.25rem; margin-bottom: 0.5rem;">
+          <span style="position: absolute; left: 0; color: var(--color-accent);">•</span> <strong>Untested:</strong> Ingestion has not been tested with raw, uncleaned exports from active restaurant management terminals (e.g. Toast, NCR Silver, Clover).
+        </li>
+        <li style="position: relative; padding-left: 1.25rem;">
+          <span style="position: absolute; left: 0; color: var(--color-accent);">•</span> <strong>Evidence limits:</strong> The opportunities generated are modeled calculations based on synthetic values; they do not represent verified financial outcomes or historical recoveries.
+        </li>
+      </ul>
+    </div>
+
+    <!-- 6. NEXT TEST -->
+    <div class="proof-section">
+      <h2>6. Next Test</h2>
+      <p style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 1rem;">
+        To advance Signal from a working prototype to a validated product, the following validation steps are planned:
+      </p>
+      <ul style="list-style: none; padding-left: 0; line-height: 1.6; font-size: 1rem;">
+        <li style="position: relative; padding-left: 1.25rem; margin-bottom: 0.5rem;">
+          <span style="position: absolute; left: 0; color: var(--color-accent);">1.</span> Test data ingestion against real, anonymized CSV files from various restaurant POS terminals.
+        </li>
+        <li style="position: relative; padding-left: 1.25rem; margin-bottom: 0.5rem;">
+          <span style="position: absolute; left: 0; color: var(--color-accent);">2.</span> Run mathematical verification checks on all diagnostic metrics independently using standard spreadsheet tools.
+        </li>
+        <li style="position: relative; padding-left: 1.25rem; margin-bottom: 0.5rem;">
+          <span style="position: absolute; left: 0; color: var(--color-accent);">3.</span> Present the generated dashboard report cards to restaurant operators to check if findings are clear and actionable.
+        </li>
+        <li style="position: relative; padding-left: 1.25rem;">
+          <span style="position: absolute; left: 0; color: var(--color-accent);">4.</span> Track user trust and decision impact through survey metrics after a 30-day trial period.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Connected Proof Navigation -->
+    <div style="margin-top: 5rem; border-top: 1px solid var(--rule-color); padding-top: 2rem;">
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; font-family: var(--font-mono); font-size: 0.85rem;">
+        <div>
+          <a href="../index.html" class="action-link">← Back to Portfolio</a>
+          <a href="index.html" class="action-link" style="margin-left: 1.5rem;">Proof Library Index</a>
+        </div>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="knowledge-translation.html" class="action-link">← Previous Proof: Knowledge Translation</a>
+          <a href="inncontrol.html" class="action-link" style="margin-left: 1.5rem;">Next Proof: INNcontrol →</a>
+        </div>
+      </div>
+      <div style="margin-top: 2rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-sans);">
+        <div>Validation Status: <strong style="color: var(--color-accent); font-family: var(--font-mono); font-size: 0.75rem;">WORKING PROTOTYPE + SYNTHETIC DEMONSTRATION</strong></div>
+        <div>Version 1.2.0 | Last Updated: 2026-06-15</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-container" style="padding-top: 0; padding-bottom: 0;">
+      <div class="footer-name">Jayme Volstad | Operational Proof Library</div>
+      <div class="footer-nav">
+        <a href="../index.html">Portfolio Home</a>
+        <a href="index.html">Proof Index</a>
+        <a href="mailto:jayme@contextmuse.com">jayme@contextmuse.com</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

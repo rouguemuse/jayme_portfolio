@@ -1,0 +1,1052 @@
+/* style.css - The Cartographer's Design System Theme */
+
+:root {
+    --background-lightness: 95%;
+    --color-parchment: hsl(38, 30%, var(--background-lightness));
+    --color-paper: #fcfaf2;
+    --color-ink: hsl(210, 15%, 15%);
+    --color-ink-soft: #2d2c2b;
+    --color-primary: hsl(0, 45%, 35%); /* Oxblood */
+    --color-secondary: hsl(185, 35%, 28%); /* Slate Teal */
+    --color-border: hsl(30, 20%, 78%);
+    --color-rose: #b46b6b;
+    --color-rose-dark: #8f3e3e;
+    
+    --font-heading: 'IM Fell English', serif;
+    --font-body: 'Crimson Text', serif;
+    --font-handwritten: 'Caveat', cursive;
+    --font-typewriter: 'Special Elite', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    line-height: 1.7;
+    background-image: 
+        linear-gradient(90deg, rgba(26,26,26,0.03) 1px, transparent 1px),
+        linear-gradient(rgba(26,26,26,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-attachment: fixed;
+    position: relative;
+    min-height: 100vh;
+    padding-bottom: 4rem;
+}
+
+/* Radial Oxblood Vignette */
+body::after {
+    content: "";
+    position: fixed;
+    width: 100%; height: 100%;
+    top: 0; left: 0;
+    background: radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(143, 62, 62, 0.02) 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header & Nav */
+header.art-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.5rem 0;
+    border-bottom: 1px dashed var(--color-border);
+}
+
+.logo-container h1 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--color-primary);
+    letter-spacing: 1px;
+}
+
+.logo-sub {
+    font-family: var(--font-typewriter);
+    font-size: 0.75rem;
+    color: var(--color-rose-dark);
+    margin-top: 0.2rem;
+}
+
+nav.collage-nav {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+/* Button & Nav sticker styles */
+.nav-sticker, .paper-btn {
+    background: transparent;
+    border: 1px solid var(--color-secondary);
+    color: var(--color-secondary);
+    font-family: var(--font-heading);
+    padding: 0.5rem 1.2rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-sticker:hover, .paper-btn:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-parchment);
+    transform: translateY(-1px);
+}
+
+.nav-sticker.active {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+    color: var(--color-parchment);
+}
+
+/* Panic Button (Close the Satchel) */
+#panic-btn {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: var(--color-parchment) !important;
+    margin-left: auto;
+}
+
+#panic-btn:hover {
+    background-color: var(--color-ink) !important;
+    border-color: var(--color-ink) !important;
+}
+
+/* Main Content Wrapper */
+main#main-content {
+    position: relative;
+    z-index: 1;
+    margin-top: 3rem;
+}
+
+/* Card layout representing torn paper notes */
+.entry-card, .worksheet-card, .auth-container, .ws-container {
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    padding: 2.5rem;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.02);
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.entry-card::after, .ws-container::after {
+    content: "";
+    position: absolute;
+    bottom: -4px; left: 0; right: 0; height: 4px;
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 4px, var(--color-parchment) 4px, var(--color-parchment) 8px);
+    border-bottom: 1px dashed var(--color-border);
+}
+
+.entry-meta {
+    font-family: var(--font-typewriter);
+    font-size: 0.8rem;
+    color: var(--color-rose-dark);
+    margin-bottom: 1rem;
+}
+
+.entry-content {
+    color: var(--color-ink-soft);
+    line-height: 1.75;
+    font-size: 1.15rem;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--color-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.form-input, .raw-input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--color-border);
+    background: rgba(255,255,255,0.4);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.form-input:focus, .raw-input:focus {
+    border-color: var(--color-primary);
+    background-color: #fff;
+    box-shadow: 0 0 8px rgba(143,62,62,0.05);
+}
+
+/* Handwritten outputs when entries are committed */
+.handwritten-content, .field-note-textarea {
+    font-family: var(--font-handwritten);
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    line-height: 1.4;
+    border: none;
+    border-top: 1px dashed var(--color-border);
+    background: transparent;
+    padding-top: 1rem;
+    margin-top: 1rem;
+    resize: vertical;
+}
+
+/* Zine stamps styling */
+.stamp {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border: 1.5px solid var(--color-rose-dark);
+    color: var(--color-rose-dark);
+    font-family: var(--font-typewriter);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transform: rotate(-3deg);
+    opacity: 0.9;
+    margin-bottom: 1rem;
+}
+
+.stamp--warning {
+    transform: rotate(2deg);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.stamp--observed {
+    transform: rotate(-4deg);
+    border-color: var(--color-secondary);
+    color: var(--color-secondary);
+}
+
+/* Margin Notes */
+.margin-note {
+    position: absolute;
+    font-family: var(--font-handwritten);
+    font-size: 1.4rem;
+    color: rgba(143, 62, 62, 0.7);
+    line-height: 1.2;
+    transform: rotate(-2deg);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Map Journey Path */
+.journey-container {
+    position: relative;
+    max-width: 900px;
+    margin: 4rem auto;
+    min-height: 650px;
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    padding: 3rem;
+}
+
+.map-svg-path {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.map-svg-path path {
+    fill: none;
+    stroke: var(--color-primary);
+    stroke-width: 2;
+    stroke-dasharray: 6 6;
+    opacity: 0.25;
+}
+
+.map-node {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    width: 150px;
+    transition: transform 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.map-node:hover {
+    transform: translate(-50%, -55%);
+}
+
+.node-icon {
+    width: 42px; height: 42px;
+    border: 2px solid var(--color-primary);
+    background: var(--color-paper);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.map-node:hover .node-icon {
+    background: var(--color-primary);
+    color: var(--color-paper);
+}
+
+.node-label h3 {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    margin-bottom: 0.1rem;
+    color: var(--color-ink);
+}
+
+.node-label p {
+    font-size: 0.75rem;
+    color: var(--color-ink-soft);
+    opacity: 0.7;
+}
+
+/* Survey Coordinates Radar container */
+.radar-container {
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0;
+}
+
+/* Dynamic slider coordinates styling */
+.ws-slider {
+    width: 100%;
+    height: 4px;
+    background: var(--color-border);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.ws-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+}
+
+/* Zine Footer styling */
+.zine-footer {
+    margin-top: 6rem;
+    padding-top: 2rem;
+    border-top: 1px dashed var(--color-border);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--color-ink-soft);
+    opacity: 0.8;
+}
+
+/* Printable Overlay Watermark & Disclaimer */
+.pdf-watermark {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    font-size: 6rem;
+    color: rgba(143, 62, 62, 0.02) !important;
+    pointer-events: none;
+    z-index: -100;
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.5rem;
+    display: none;
+}
+
+.pdf-footer {
+    position: relative;
+    margin-top: 4rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--color-ink-soft) !important;
+    font-family: var(--font-typewriter);
+    display: none;
+}
+
+/* Disclaimer at footer */
+.medical-disclaimer {
+    margin-top: 3rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(143, 62, 62, 0.3);
+    background-color: rgba(143, 62, 62, 0.02);
+    color: var(--color-ink-soft);
+    font-size: 0.85rem;
+    text-align: center;
+    line-height: 1.6;
+    border-radius: 4px;
+    clear: both;
+}
+
+/* --- PRINT RULES --- */
+@media print {
+    body {
+        background: #fff !important;
+        background-image: none !important;
+        color: #000 !important;
+        padding: 0 !important;
+        font-size: 11pt !important;
+    }
+    
+    body::after {
+        display: none !important;
+    }
+
+    .no-print, nav, header.art-header, .zine-footer, .toolbar, .editor-actions, .back-to-path, #panic-btn, .theme-toggle-container {
+        display: none !important;
+    }
+
+    .entry-card, .ws-container, .auth-container {
+        border: none !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 0 2rem 0 !important;
+    }
+
+    .entry-card::after, .ws-container::after {
+        display: none !important;
+    }
+
+    .pdf-watermark, .pdf-footer {
+        display: block !important;
+    }
+
+    /* Prevent clipping and wrap text */
+    h1, h2, h3, h4, h5, h6 {
+        color: #000 !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+    }
+
+    .section, .question-block, .definition-box, .stamp, .legend-item {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+    
+    @page {
+        margin: 0.75in;
+        size: letter;
+    }
+}
+
+/* --- CONTEXT & MUSE NEW COMPONENT STYLES --- */
+
+/* Editor Metadata Grid */
+.editor-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(0,0,0,0.01);
+    border: 1px dashed var(--color-border);
+}
+
+.meta-badge-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.meta-badge {
+    font-family: var(--font-typewriter);
+    font-size: 0.75rem;
+    background: rgba(46, 74, 74, 0.08);
+    color: var(--color-secondary);
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    border: 1px solid var(--color-border);
+}
+
+/* Personal Map Layer */
+.map-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.map-tab-btn {
+    font-family: var(--font-heading);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-ink-soft);
+    padding: 0.4rem 1.2rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+}
+
+.map-tab-btn.active {
+    background: var(--color-secondary);
+    border-color: var(--color-secondary);
+    color: var(--color-parchment);
+}
+
+.map-tab-btn:hover:not(.active) {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.personal-map-container {
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    position: relative;
+    width: 100%;
+    height: 520px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.map-node-element {
+    position: absolute;
+    padding: 0.4rem 0.8rem;
+    background: var(--color-paper);
+    border: 1.5px solid var(--color-secondary);
+    font-family: var(--font-heading);
+    color: var(--color-secondary);
+    font-size: 0.95rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 2px 4px 10px rgba(0,0,0,0.03);
+    z-index: 2;
+    user-select: none;
+    text-align: center;
+}
+
+.map-node-element:hover, .map-node-element.active {
+    background: var(--color-secondary);
+    color: var(--color-parchment);
+    transform: translate(-50%, -50%) scale(1.08);
+    box-shadow: 0 4px 12px rgba(46, 74, 74, 0.2);
+}
+
+.map-node-element.node-entry {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    font-size: 0.85rem;
+    border-style: dashed;
+}
+
+.map-node-element.node-entry:hover, .map-node-element.node-entry.active {
+    background: var(--color-primary);
+    color: var(--color-parchment);
+    box-shadow: 0 4px 12px rgba(143, 62, 62, 0.2);
+    border-style: solid;
+}
+
+/* Constellations View (Star Sky) */
+.constellations-intro {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.constellation-wrapper {
+    background: #0d121c; /* Night sky color */
+    border: 1.5px solid #1f2a3c;
+    position: relative;
+    width: 100%;
+    height: 550px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.8);
+    background-image: 
+        radial-gradient(1px 1px at 25px 35px, rgba(255,255,255,0.7), rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 80px 120px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 180px 220px, rgba(255,255,255,0.9), rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 320px 80px, rgba(255,255,255,0.6), rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 450px 320px, rgba(255,255,255,0.95), rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 600px 180px, rgba(255,255,255,0.5), rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 780px 420px, rgba(255,255,255,0.8), rgba(0,0,0,0));
+    background-size: 400px 400px;
+}
+
+.star-canvas-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.star-node {
+    position: absolute;
+    width: 10px; height: 10px;
+    background: #eedfa0; /* Goldish white */
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    box-shadow: 0 0 8px #eedfa0, 0 0 16px #eedfa0;
+    transition: all 0.3s;
+    z-index: 2;
+}
+
+.star-node:hover {
+    transform: translate(-50%, -50%) scale(1.6);
+    background: #ffffff;
+    box-shadow: 0 0 12px #ffffff, 0 0 24px #ffffff;
+}
+
+.star-node-label {
+    position: absolute;
+    transform: translate(-50%, 12px);
+    font-family: var(--font-typewriter);
+    font-size: 0.7rem;
+    color: rgba(238,223,160,0.7);
+    text-align: center;
+    width: 120px;
+    pointer-events: none;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.star-detail-popup {
+    position: absolute;
+    bottom: 20px; left: 20px; right: 20px;
+    background: rgba(13, 18, 28, 0.95);
+    border: 1px solid rgba(238,223,160,0.3);
+    padding: 1.2rem;
+    color: #cbd5e1;
+    z-index: 10;
+    font-size: 0.95rem;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.5);
+    display: none;
+}
+
+/* Writing Studio Side-by-Side */
+.studio-layout {
+    display: flex;
+    gap: 2rem;
+    height: 650px;
+    margin-bottom: 2rem;
+}
+
+.studio-sidebar {
+    width: 300px;
+    border-right: 1px dashed var(--color-border);
+    padding-right: 1.5rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.studio-main {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.outline-container {
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    padding: 1.5rem;
+}
+
+.outline-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+    border-left: 3px solid var(--color-secondary);
+    background: rgba(0,0,0,0.01);
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    transition: all 0.2s;
+}
+
+.outline-row:hover, .outline-row.active {
+    background: rgba(46,74,74,0.05);
+    border-left-color: var(--color-primary);
+}
+
+.outline-row h5 {
+    font-size: 1.1rem;
+    color: var(--color-ink);
+}
+
+.outline-row-remove {
+    background: transparent;
+    border: none;
+    color: var(--color-primary);
+    cursor: pointer;
+    font-family: var(--font-typewriter);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+.outline-row-remove:hover {
+    text-decoration: underline;
+}
+
+.ref-item-card {
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    padding: 1rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    margin-bottom: 0.8rem;
+    transition: border-color 0.2s;
+}
+
+.ref-item-card:hover {
+    border-color: var(--color-primary);
+}
+
+.ref-item-card h5 {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    color: var(--color-ink);
+    margin-bottom: 0.3rem;
+}
+
+/* Archive Grid & Polaroid Card */
+.archive-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+.artifacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1.5rem;
+}
+
+.polaroid-card {
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    padding: 0.8rem 0.8rem 1.5rem 0.8rem;
+    box-shadow: 2px 5px 12px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s, border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.polaroid-card:hover {
+    transform: rotate(2deg) scale(1.03);
+    border-color: var(--color-primary);
+    box-shadow: 4px 8px 18px rgba(0,0,0,0.06);
+}
+
+.polaroid-image-mock {
+    width: 100%;
+    height: 110px;
+    background: var(--color-parchment);
+    border: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-typewriter);
+    font-size: 0.75rem;
+    color: var(--color-rose-dark);
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+}
+
+.polaroid-caption {
+    font-family: var(--font-handwritten);
+    font-size: 1.25rem;
+    color: var(--color-ink-soft);
+    text-align: center;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.polaroid-card .badge-type {
+    position: absolute;
+    top: 5px; right: 5px;
+    font-family: var(--font-typewriter);
+    font-size: 0.65rem;
+    background: rgba(0,0,0,0.05);
+    padding: 1px 4px;
+    border-radius: 2px;
+}
+
+.artifact-detail-panel {
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    padding: 2rem;
+    position: sticky;
+    top: 20px;
+}
+
+/* --- EXPLORER'S DESK VIEW --- */
+.desk-view {
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+}
+
+.desk-welcome {
+    margin-bottom: 3rem;
+    background: rgba(252,250,242,0.7);
+    padding: 1.5rem 2rem;
+    border: 1px solid var(--color-border);
+    display: inline-block;
+    box-shadow: 1px 3px 10px rgba(0,0,0,0.02);
+}
+
+.explorer-desk {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 480px;
+    margin: 0 auto 3rem;
+    background: #3c2f25; /* Hardwood look background */
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        repeating-linear-gradient(90deg, transparent, transparent 100px, rgba(255,255,255,0.02) 100px, rgba(255,255,255,0.02) 200px),
+        linear-gradient(90deg, #5c4033, #3d2b1f); /* Wood plank texture */
+    border: 12px solid #281d16;
+    border-radius: 8px;
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.8), 0 10px 30px rgba(0,0,0,0.3);
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 2rem;
+    align-items: center;
+    justify-items: center;
+    overflow: hidden;
+}
+
+/* Leather blotter pad */
+.explorer-desk::before {
+    content: "";
+    position: absolute;
+    top: 10%; left: 10%; right: 10%; bottom: 10%;
+    background: #1f2d24; /* Slate green writing leather */
+    border: 2px solid #5c4033;
+    border-radius: 4px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.6);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.desk-item {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    background: rgba(252, 250, 242, 0.95);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    z-index: 1;
+    user-select: none;
+}
+
+.desk-item:hover {
+    transform: scale(1.15) rotate(4deg) translateY(-5px);
+    background: #ffffff;
+    box-shadow: 0 0 15px rgba(238, 223, 160, 0.6), 0 10px 25px rgba(0,0,0,0.25);
+    border-color: var(--color-primary);
+}
+
+.desk-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.2rem;
+    filter: drop-shadow(1px 2px 3px rgba(0,0,0,0.2));
+}
+
+.desk-label {
+    font-family: var(--font-handwritten);
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--color-ink-soft);
+    text-align: center;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.desk-item:hover .desk-label {
+    opacity: 1;
+    color: var(--color-primary);
+}
+
+/* Dynamic glow under candle */
+#item-candle {
+    background: rgba(252,250,242,0.95);
+}
+
+#item-candle .desk-icon {
+    animation: candleFlicker 3s infinite alternate;
+}
+
+@keyframes candleFlicker {
+    0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 2px #eedfa0); }
+    50% { transform: scale(1.05) rotate(1deg); filter: drop-shadow(0 0 8px #eedfa0); }
+}
+
+.desk-quote-rotator {
+    font-family: var(--font-handwritten);
+    font-size: 1.8rem;
+    color: var(--color-rose-dark);
+    max-width: 600px;
+    margin: 2rem auto;
+    text-align: center;
+    line-height: 1.4;
+    padding: 10px;
+    background: rgba(252,250,242,0.4);
+    border: 1px solid transparent;
+}
+
+/* Return to desk button */
+.return-to-desk {
+    background-color: var(--color-paper) !important;
+    border-color: var(--color-border) !important;
+    color: var(--color-ink-soft) !important;
+    font-family: var(--font-heading);
+    padding: 0.4rem 1.2rem;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.return-to-desk:hover {
+    background-color: var(--color-secondary) !important;
+    border-color: var(--color-secondary) !important;
+    color: var(--color-parchment) !important;
+}
+
+/* Cursive Marginal Notes container */
+.marginalia-notebook {
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    padding: 2rem 3rem;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.01);
+    min-height: 350px;
+    text-align: left;
+}
+
+.marginal-note-item {
+    font-family: var(--font-handwritten);
+    font-size: 1.7rem;
+    color: var(--color-primary);
+    line-height: 1.5;
+    margin-bottom: 2rem;
+    border-bottom: 1px dashed rgba(0,0,0,0.05);
+    padding-bottom: 1.2rem;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeMarginNote 0.8s ease-out forwards;
+}
+
+@keyframes fadeMarginNote {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Illustrated Map nodes */
+.landmark-pin {
+    position: absolute;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.landmark-pin:hover {
+    transform: translate(-50%, -50%) scale(1.25);
+}
+
+.landmark-icon {
+    font-size: 2.2rem;
+    filter: drop-shadow(1px 2px 4px rgba(0,0,0,0.25));
+}
+
+.landmark-label {
+    font-family: var(--font-handwritten);
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--color-primary);
+    background: rgba(252,250,242,0.9);
+    padding: 1px 6px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    margin-top: 4px;
+    white-space: nowrap;
+    box-shadow: 1px 2px 5px rgba(0,0,0,0.05);
+}
+
+.landmark-pin.active .landmark-label {
+    background: var(--color-primary);
+    color: var(--color-parchment);
+    border-color: var(--color-primary);
+}
+
+/* Choice Option button for Expedition */
+.expedition-choice-btn {
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    padding: 1rem 1.5rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 1px 2px 5px rgba(0,0,0,0.02);
+}
+
+.expedition-choice-btn:hover {
+    border-color: var(--color-primary);
+    background-color: rgba(143,62,62,0.02);
+    transform: translateX(4px);
+    box-shadow: 2px 4px 10px rgba(143,62,62,0.05);
+}
+

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jayme Volstad | INNcontrol Case Study Proof</title>
+  <meta name="description" content="Technical brief and verification status of INNcontrol, a dual-purpose hospitality service website and personalized cognitive support hub.">
+  <link rel="canonical" href="https://contextmuse.com/jayme/proof/inncontrol.html">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://contextmuse.com/jayme/proof/inncontrol.html">
+  <meta property="og:title" content="Jayme Volstad | INNcontrol Case Study Proof">
+  <meta property="og:description" content="Technical brief and verification status of INNcontrol, a dual-purpose hospitality service website and personalized cognitive support hub.">
+  <meta property="og:image" content="https://contextmuse.com/jayme/og-image.png">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://contextmuse.com/jayme/proof/inncontrol.html">
+  <meta property="twitter:title" content="Jayme Volstad | INNcontrol Case Study Proof">
+  <meta property="twitter:description" content="Technical brief and verification status of INNcontrol, a dual-purpose hospitality service website and personalized cognitive support hub.">
+  <meta property="twitter:image" content="https://contextmuse.com/jayme/og-image.png">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22 fill=%22%238B7355%22 font-family=%22Georgia,serif%22>V</text></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .status-header-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.3rem 0.8rem;
+      border: 1px dashed #8B7355;
+      color: #8B7355;
+      background-color: rgba(139, 115, 85, 0.05);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 2rem;
+      font-weight: 600;
+    }
+    .proof-section {
+      margin-bottom: 3.5rem;
+      border-left: 1px solid var(--rule-color);
+      padding-left: 1.5rem;
+    }
+    .proof-section h2 {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-accent);
+      margin-bottom: 1rem;
+    }
+    .proof-section h2::after {
+      display: none;
+    }
+    
+    /* Interactive showcase styles */
+    .interactive-showcase {
+      border: 1px solid var(--rule-color);
+      background-color: #FFFFFF;
+      margin: 2rem 0;
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    .showcase-header {
+      background-color: #F8F7F4;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid var(--rule-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .showcase-badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: #8B7355;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .showcase-body {
+      padding: 2.5rem;
+      min-height: 380px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.4s ease;
+    }
+    
+    /* Public view styles */
+    .public-view {
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .logo-doorway-btn {
+      background: none;
+      border: 2px solid #8B7355;
+      padding: 1rem 2rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #3E3B35;
+      transition: all 0.3s ease;
+      border-radius: 2px;
+      position: relative;
+    }
+    .logo-doorway-btn:hover {
+      background-color: #8B7355;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(139, 115, 85, 0.2);
+    }
+    .logo-doorway-btn svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      transition: transform 0.3s ease;
+    }
+    .logo-doorway-btn:hover svg {
+      transform: translateX(4px);
+    }
+    .doorway-tooltip {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* Private dashboard styles */
+    .private-dashboard {
+      width: 100%;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr;
+      gap: 1.5rem;
+      width: 100%;
+    }
+    @media (max-width: 768px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .dashboard-card {
+      border: 1px solid var(--rule-color);
+      padding: 1.25rem;
+      background-color: #FCFBF9;
+      border-radius: 4px;
+    }
+    .dashboard-card h4 {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--rule-color);
+      padding-bottom: 0.25rem;
+    }
+    
+    /* Checklist items */
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.6rem;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .checklist-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #8B7355;
+    }
+    .checklist-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    
+    /* Notes area */
+    .dashboard-textarea {
+      width: 100%;
+      height: 100px;
+      border: 1px solid var(--rule-color);
+      background-color: #FFFFFF;
+      padding: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      resize: none;
+      color: var(--text-color);
+      border-radius: 2px;
+      box-sizing: border-box;
+    }
+    
+    .exit-btn {
+      margin-top: 1.5rem;
+      background: none;
+      border: 1px solid var(--rule-color);
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-color);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .exit-btn:hover {
+      background-color: #F8F7F4;
+      border-color: var(--text-color);
+    }
+    
+    /* Before-After slider */
+    .coil-comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      width: 100%;
+      margin-top: 1rem;
+    }
+    @media (max-width: 500px) {
+      .coil-comparison {
+        grid-template-columns: 1fr;
+      }
+    }
+    .coil-box {
+      border: 1px solid var(--rule-color);
+      padding: 1rem;
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      border-radius: 2px;
+    }
+    .coil-img-placeholder {
+      height: 140px;
+      margin-bottom: 0.5rem;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid var(--rule-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .coil-box-before .coil-img-placeholder {
+      background-color: #3E3529;
+      color: #D9D4CB;
+    }
+    .coil-box-after .coil-img-placeholder {
+      background-color: #D6CFC4;
+      color: #3E3529;
+    }
+    
+    /* Paragraph formatting limits */
+    .limit-p {
+      max-width: 800px;
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="../index.html" class="logo">VOLSTAD</a>
+      <nav>
+        <ul>
+          <li><a href="../index.html">Portfolio Home</a></li>
+          <li><a href="index.html" class="active">Proof Library</a></li>
+          <li><a href="mailto:jayme@contextmuse.com">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="container" style="padding-top: 150px; padding-bottom: 6rem;">
+    <div class="status-header-badge">VERIFIED EXPERIENCE + DEPLOYED PRODUCT</div>
+    
+    <span class="label-mono">Project Evidence File</span>
+    <h1 style="font-size: clamp(2.5rem, 6vw, 4.5rem); margin-bottom: 2.5rem; text-transform: none;">INNcontrol Refurbishing</h1>
+
+    <!-- 1. CLAIM -->
+    <div class="proof-section">
+      <h2>1. Claim</h2>
+      <p class="limit-p" style="font-size: 1.15rem; line-height: 1.6; font-weight: 500;">
+        Integrating a technical hospitality marketing site with an accessible personal cognitive hub into a single doorway reduces fragmentation, lowers cognitive load for users with executive functioning challenges, and supports operational independence.
+      </p>
+    </div>
+
+    <!-- 2. CONTEXT -->
+    <div class="proof-section">
+      <h2>2. Context</h2>
+      <p class="limit-p">
+        INNcontrol began as a specialized coil-refurbishing service site for hospitality properties. It developed into a dual-purpose platform supporting the business and its owner, who lives with a traumatic brain injury (TBI).
+      </p>
+      <p class="limit-p">
+        Managing multiple disconnected apps creates significant cognitive load. Placing business operations and critical daily tasks (medication schedules, appointments, checklists) behind one familiar doorway provides a reliable external support system.
+      </p>
+    </div>
+
+    <!-- 3. INTERACTIVE SHOWCASE -->
+    <div class="proof-section">
+      <h2>3. Interactive Demonstration</h2>
+      <p class="limit-p">
+        Click the company logo below to check into the private support hub, mirroring the client's actual workflow. Click "Exit Hub" to return to the public site.
+      </p>
+      
+      <div class="interactive-showcase">
+        <div class="showcase-header">
+          <div class="showcase-badge" id="showcase-status">View: Public Website Header</div>
+          <div style="display: flex; gap: 6px;">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background-color: #E2E8F0; display: inline-block;"></span>
+            <span style="width: 8px; height: 8px; border-radius: 50%; background-color: #E2E8F0; display: inline-block;"></span>
+            <span style="width: 8px; height: 8px; border-radius: 50%; background-color: #E2E8F0; display: inline-block;"></span>
+          </div>
+        </div>
+        
+        <div class="showcase-body" id="showcase-content">
+          <!-- Public View -->
+          <div class="public-view" id="view-public">
+            <button class="logo-doorway-btn" id="btn-enter-hub" aria-label="Enter Private Support Hub">
+              INNcontrol
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+              </svg>
+            </button>
+            <div class="doorway-tooltip">Click the brand logo door to enter the private support hub</div>
+          </div>
+          
+          <!-- Private Dashboard View -->
+          <div class="private-dashboard" id="view-private">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--rule-color); padding-bottom: 0.5rem;">
+              <span style="font-family: var(--font-serif); font-size: 1.25rem; font-weight: bold; color: #3E3B35;">Private Support Hub</span>
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: #8B7355; background: rgba(139,115,85,0.08); padding: 2px 6px;">Check-In Active</span>
+            </div>
+            
+            <div class="dashboard-grid">
+              <!-- Column 1: Reminders & Tasks -->
+              <div class="dashboard-card">
+                <h4>1. Daily Medication</h4>
+                <div class="checklist-item checked">
+                  <input type="checkbox" id="med-1" checked>
+                  <label for="med-1">Morning Dose (8:00 AM)</label>
+                </div>
+                <div class="checklist-item">
+                  <input type="checkbox" id="med-2">
+                  <label for="med-2">Afternoon Dose (2:00 PM)</label>
+                </div>
+                <div class="checklist-item">
+                  <input type="checkbox" id="med-3">
+                  <label for="med-3">Evening Dose (8:00 PM)</label>
+                </div>
+                
+                <h4 style="margin-top: 1.25rem;">2. Daily Focus</h4>
+                <div class="checklist-item">
+                  <input type="checkbox" id="task-1">
+                  <label for="task-1">Call Marriott PM regarding coils</label>
+                </div>
+                <div class="checklist-item">
+                  <input type="checkbox" id="task-2">
+                  <label for="task-2">Verify afternoon schedule</label>
+                </div>
+              </div>
+              
+              <!-- Column 2: Memory Anchors & Quick Actions -->
+              <div class="dashboard-card">
+                <h4>3. Important Reference Notes</h4>
+                <textarea class="dashboard-textarea" readonly>• Storage door key code: 4820
+• Standard coil diagnostic Z-score alert limit: 1.5
+• Main supplier contact: 512-555-0189</textarea>
+                
+                <h4 style="margin-top: 1.25rem;">4. Quick Contact</h4>
+                <div style="display: flex; gap: 10px;">
+                  <button style="flex:1; padding: 6px; font-family: var(--font-sans); font-size:0.8rem; background:#8B7355; color:#FFF; border:none; border-radius:2px; cursor:pointer;" onclick="alert('Simulating direct call to Coordinator...')">Call Operations</button>
+                  <button style="flex:1; padding: 6px; font-family: var(--font-sans); font-size:0.8rem; background:none; border:1px solid var(--rule-color); border-radius:2px; cursor:pointer;" onclick="alert('Opening checklists...')">View SOPs</button>
+                </div>
+              </div>
+            </div>
+            
+            <button class="exit-btn" id="btn-exit-hub">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:14px;height:14px; transform: rotate(180deg);"><path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" /></svg>
+              Exit Hub
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. PROJECT STUDY BREAKDOWN -->
+    <div class="proof-section">
+      <h2>4. My Role & Contributions</h2>
+      <p class="limit-p">
+        I served as the sole developer, designer, copywriter, and strategist. I defined the dual product structure, mapped operational requirements, structured technical copy, and built both the public and private environments.
+      </p>
+    </div>
+
+    <div class="proof-section">
+      <h2>5. The Logo as a Functional Doorway</h2>
+      <p class="limit-p">
+        The INNcontrol logo acts as the primary door. Clicking it logs the user into a private check-in system, blending brand identity with navigation to provide a recognizable entrance.
+      </p>
+      <p class="limit-p">
+        The name "INN" matches the hospitality market, and "Control" represents operational stability. This repeated door concept ensures the client has a single visual anchor to access his personal tools.
+      </p>
+    </div>
+
+    <div class="proof-section">
+      <h2>6. The Private Support Hub Design</h2>
+      <p class="limit-p">
+        The hub centralizes checklists, notes, appointments, and medication schedules. By housing these inside the business portal, it avoids fragmentation and reduces cognitive load for the client.
+      </p>
+      <p class="limit-p">
+        Designed for recognition over memory, the interface uses predictable element placement, visible action targets, and flat menu hierarchies. This helps retrieve lost information quickly without navigation complexity.
+      </p>
+    </div>
+
+    <div class="proof-section">
+      <h2>7. Designing for Cognitive Ease</h2>
+      <p class="limit-p">
+        I focused on visual structure, plain language, and large controls, omitting unnecessary features. Saving notes is only useful if they can be easily retrieved, so search paths were kept short.
+      </p>
+      <p class="limit-p">
+        Layout consistency was prioritized over feature density. This discipline turned the application into a reliable external memory resource, helping the client manage daily routines independently.
+      </p>
+    </div>
+
+    <div class="proof-section">
+      <h2>8. The Public Business Experience</h2>
+      <p class="limit-p">
+        The public-facing website reframes technical services around outcomes hotel operators value. It links coil refurbishing directly to guest comfort, airflow efficiency, energy savings, and longer equipment life.
+      </p>
+      <p class="limit-p">
+        Under the theme "Comfort Under Control," the site explains that INNcontrol does more than surface cleaning. The restoration process extends equipment life and reduces active guest temperature complaints.
+      </p>
+    </div>
+
+    <div class="proof-section">
+      <h2>9. Service Architecture & Content Strategy</h2>
+      <p class="limit-p">
+        I structured services into clear sections covering PTAC/VTAC units, evaporators, condensing units, and air handlers. Each section answers: what it is, the problem, our solution, and the operational value.
+      </p>
+    </div>
+
+    <div class="proof-section">
+      <h2>10. Visual Evidence</h2>
+      <p class="limit-p">
+        Coil refurbishing is highly visual. I designed the comparisons to serve as clear proof of restoration quality, illustrating dirt buildup removal, sanitization, and restored coil conditions.
+      </p>
+      <div class="coil-comparison">
+        <div class="coil-box coil-box-before">
+          <div class="coil-img-placeholder">
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase;">[ BUILDFUP &amp; DIRT ]</span>
+          </div>
+          <strong>Before Refurbishing</strong>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Coil blocked by dirt, lint, and scale, causing reduced airflow and system strain.</p>
+        </div>
+        <div class="coil-box coil-box-after">
+          <div class="coil-img-placeholder">
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase;">[ CLEANED COIL FINS ]</span>
+          </div>
+          <strong>After Refurbishing</strong>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Deep chemical flush and fin straightening restore original airflow and efficiency.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="proof-section">
+      <h2>11. Accessibility & Personalization</h2>
+      <p class="limit-p">
+        The client's cognitive needs shaped the layout and flow from the start. The site shows how accessibility features can produce a highly personalized, functional layout that remains clean and professional.
+      </p>
+    </div>
+
+    <div class="proof-section">
+      <h2>12. Validation Status & Outcomes</h2>
+      <p class="limit-p">
+        <strong>Status:</strong> DEPLOYED SYSTEM + PRIVATE PERSONAL HUB
+      </p>
+      <p class="limit-p">
+        <strong>Business Outcome:</strong> Established a professional hospitality brand identity, positioned services clearly, and created direct conversion pathways for property managers.
+      </p>
+      <p class="limit-p">
+        <strong>Personal Outcome:</strong> Provided the client with a single hub for medication tracking and daily checklists, supporting operational control and cognitive independence.
+      </p>
+    </div>
+
+    <!-- Connected Proof Navigation -->
+    <div style="margin-top: 5rem; border-top: 1px solid var(--rule-color); padding-top: 2rem;">
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; font-family: var(--font-mono); font-size: 0.85rem;">
+        <div>
+          <a href="../index.html" class="action-link">← Back to Portfolio</a>
+          <a href="index.html" class="action-link" style="margin-left: 1.5rem;">Proof Library Index</a>
+        </div>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="signal.html" class="action-link">← Previous Proof: Signal</a>
+          <a href="operational-implementation.html" class="action-link" style="margin-left: 1.5rem;">Next Proof: Operational Implementation →</a>
+        </div>
+      </div>
+      <div style="margin-top: 2rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-sans);">
+        <div>Validation Status: <strong style="color: var(--color-accent); font-family: var(--font-mono); font-size: 0.75rem;">DEPLOYED SYSTEM + PRIVATE PERSONAL HUB</strong></div>
+        <div>Version 1.0.0 | Last Updated: 2026-06-17</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-container" style="padding-top: 0; padding-bottom: 0;">
+      <div class="footer-name">Jayme Volstad | Operational Proof Library</div>
+      <div class="footer-nav">
+        <a href="../index.html">Portfolio Home</a>
+        <a href="index.html">Proof Index</a>
+        <a href="mailto:jayme@contextmuse.com">jayme@contextmuse.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Handle Interactive Doorway Toggle
+    const btnEnter = document.getElementById('btn-enter-hub');
+    const btnExit = document.getElementById('btn-exit-hub');
+    const viewPublic = document.getElementById('view-public');
+    const viewPrivate = document.getElementById('view-private');
+    const statusText = document.getElementById('showcase-status');
+    const showcaseBody = document.getElementById('showcase-content');
+
+    function toggleView(showPrivate) {
+      if (showPrivate) {
+        viewPublic.style.opacity = '0';
+        setTimeout(() => {
+          viewPublic.style.display = 'none';
+          viewPrivate.style.display = 'block';
+          showcaseBody.style.backgroundColor = '#FCFBF9';
+          statusText.textContent = 'View: Private Cognitive Support Hub';
+          setTimeout(() => {
+            viewPrivate.style.opacity = '1';
+          }, 50);
+        }, 300);
+      } else {
+        viewPrivate.style.opacity = '0';
+        setTimeout(() => {
+          viewPrivate.style.display = 'none';
+          viewPublic.style.display = 'flex';
+          showcaseBody.style.backgroundColor = '#FFFFFF';
+          statusText.textContent = 'View: Public Website Header';
+          setTimeout(() => {
+            viewPublic.style.opacity = '1';
+          }, 50);
+        }, 300);
+      }
+    }
+
+    btnEnter.addEventListener('click', () => toggleView(true));
+    btnExit.addEventListener('click', () => toggleView(false));
+
+    // Handle Medication Checkbox toggle styling
+    const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', (e) => {
+        const parent = e.target.closest('.checklist-item');
+        if (e.target.checked) {
+          parent.classList.add('checked');
+        } else {
+          parent.classList.remove('checked');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
